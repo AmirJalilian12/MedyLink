@@ -1,0 +1,18 @@
+@model ContactLinkViewModel
+<details class="box" open="@(Model.Id == 0)">
+    <summary>@(Model.Id == 0 ? "افزودن راه ارتباطی" : Model.Type.Title() + " · " + Model.Value)</summary>
+    <form class="stack" asp-action="Contact" method="post">
+        <input type="hidden" asp-for="Id" id="contact-@Model.Id" />
+        <div class="pair">
+            <label>نوع<select asp-for="Type" id="type-@Model.Id" asp-items="Html.GetEnumSelectList<ContactType>()"></select></label>
+            <label>عنوان دلخواه<input asp-for="Title" id="title-@Model.Id" /></label>
+            <label>شماره، شناسه یا نشانی<input asp-for="Value" id="value-@Model.Id" dir="ltr" required /></label>
+            <label>ترتیب نمایش<input asp-for="DisplayOrder" id="order-@Model.Id" /></label>
+        </div>
+        <button>ذخیره راه ارتباطی</button>
+    </form>
+    @if (Model.Id != 0)
+    {
+        <form method="post" asp-action="Remove" asp-route-id="@Model.Id"><button class="plain danger">حذف راه ارتباطی</button></form>
+    }
+</details>

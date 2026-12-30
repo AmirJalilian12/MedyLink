@@ -1,0 +1,31 @@
+@model UserDetailViewModel
+@{ ViewData["Title"] = Model.FullName; }
+<h1>@Model.FullName</h1>
+<div class="box">
+    <h3>@Model.DisplayName · @Model.Specialty</h3>
+    <p>موبایل حساب: <bdi>@Model.PhoneNumber</bdi> · شماره نظام: @(Model.MedicalCouncilNumber ?? "ثبت نشده")</p>
+    <p>اعتبار: <bdi>@Display.Date(Model.ActiveUntil)</bdi> · @(Model.IsVerified ? "هویت تأیید شده" : "تأیید نشده")</p>
+    <form method="post" asp-action="Update" asp-route-id="@Model.Id" class="actions">
+        @if (Model.MedicalCouncilNumber != null)
+        {
+            <button name="operation" value="verify">@(Model.IsVerified ? "لغو تأیید" : "تأیید هویت حرفه‌ای")</button>
+        }
+        <button name="operation" value="block" class="plain danger">@(Model.IsBlocked ? "رفع مسدودی" : "مسدود کردن")</button>
+    </form>
+</div>
+@if (User.IsInRole(RoleNames.Admin))
+{
+    <form method="post" asp-action="Update" asp-route-id="@Model.Id" class="box actions">
+        <strong>نقش‌های تکمیلی</strong>
+        @foreach (var role in Model.Roles.Where(role => role.Name != RoleNames.Member))
+        {
+            <label><input type="checkbox" name="selectedRoles" value="@role.Id" checked="@Model.SelectedRoles.Contains(role.Id)" /> @role.Title</label>
+        }
+        <button name="operation" value="roles">ذخیره نقش‌ها</button>
+    </form>
+    <form method="post" asp-action="Grant" class="box actions">
+        <input type="hidden" name="UserId" value="@Model.Id" />
+        <label>تعداد روز<input type="number" name="Days" value="30" min="1" max="3650" required /></label>
+        <button>افزودن اشتراک دستی</button>
+    </form>
+}

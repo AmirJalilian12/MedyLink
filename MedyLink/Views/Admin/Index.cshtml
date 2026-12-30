@@ -1,0 +1,12 @@
+@model AdminDashboardViewModel
+@{ ViewData["Title"] = "داشبورد مدیریت"; }
+<h1>داشبورد مدیریت</h1>
+<div class="columns">
+    <a class="box" href="/admin/users">اعضای ثبت‌شده<h2>@Model.UsersCount.ToString().Fa()</h2></a>
+    <a class="box" href="/admin/users">در انتظار تأیید هویت حرفه‌ای<h2>@Model.WaitingVerificationCount.ToString().Fa()</h2></a>
+    <div class="box">مشترکان فعال<h2>@Model.ActiveSubscriptionsCount.ToString().Fa()</h2></div>
+    @if (User.IsInRole(RoleNames.Admin))
+    {
+        <a class="box" href="/admin/orders">فروش ۳۰ روز اخیر<h2>@Model.PaidLast30Days.Money() تومان</h2></a>
+    }
+</div>

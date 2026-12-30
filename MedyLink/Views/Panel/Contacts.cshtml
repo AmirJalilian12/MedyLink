@@ -1,0 +1,14 @@
+@model PublicProfileViewModel
+@{ ViewData["Title"] = "راه‌های ارتباطی"; }
+<h1>راه‌های ارتباطی</h1>
+<p>حداکثر ۲۰ مورد. برای پیام‌رسان‌ها شناسه، برای واتساپ شماره و برای نوبت‌دهی نشانی کامل وارد کنید.</p>
+@foreach (var link in Model.ContactLinks.Append(new ContactLinkViewModel()))
+{
+    <partial name="_Contact" model="link" />
+}
+<h2>محل‌های کار</h2>
+<p>تا ۱۰ مرکز می‌توانید اضافه کنید.</p>
+@foreach (var place in Model.Workplaces.Append(new WorkplaceViewModel()))
+{
+    <partial name="_Workplace" model="place" />
+}

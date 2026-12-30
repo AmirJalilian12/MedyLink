@@ -1,0 +1,20 @@
+@model UserSubscriptionViewModel
+@{ ViewData["Title"] = "اشتراک و خرید"; }
+<h1>اشتراک و خرید</h1>
+@if (ViewBag.Demo == true) { <p class="notice">پرداخت آزمایشی است و مبلغی از حساب کسر نمی‌شود.</p> }
+@if (Model.ActiveUntil != null) { <p>اعتبار فعلی تا <bdi>@Display.Date(Model.ActiveUntil)</bdi> است. تمدید از پایان همین دوره محاسبه می‌شود.</p> }
+<partial name="_Plans" model="Model.Plans" />
+<h2>سابقه سفارش‌ها</h2>
+@foreach (var order in Model.Orders)
+{
+    <div class="box row">
+        <bdi>@Display.Date(order.CreatedDate)</bdi><strong>@order.PlanTitle</strong>
+        <span>@order.Amount.Money() تومان</span><span>@order.Status.Title()</span><bdi>@order.RefId</bdi>
+        @if (order.Status == OrderStatus.Pending)
+        {
+            @if (ViewBag.Demo == true) { <a href="/payment/demo/@order.Id">ادامه پرداخت آزمایشی</a> }
+            else { <form method="post" asp-action="Check" asp-route-id="@order.Id"><button class="small">بررسی مجدد</button></form> }
+        }
+    </div>
+}
+@if (Model.Orders.Count == 0) { <p>هنوز سفارشی ثبت نشده است.</p> }

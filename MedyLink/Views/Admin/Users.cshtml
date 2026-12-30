@@ -1,0 +1,13 @@
+@model PagingViewModel<UserListItemViewModel>
+@{ ViewData["Title"] = "اعضا"; }
+<h1>اعضا</h1>
+<partial name="_Paging" model="Model" />
+@foreach (var member in Model.Entities)
+{
+    <a class="box row" href="/admin/users/@member.Id">
+        <strong>@member.FullName</strong><bdi>@member.PhoneNumber</bdi><span>@member.Specialty</span>
+        <span>@(member.IsBlocked ? "مسدود" : member.IsVerified ? "تأیید شده" : "تأیید نشده")</span>
+        <bdi>@Display.Date(member.ActiveUntil)</bdi><span>مدیریت ←</span>
+    </a>
+}
+@if (Model.Entities.Count == 0) { <p>عضوی یافت نشد.</p> }

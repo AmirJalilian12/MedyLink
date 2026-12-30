@@ -1,0 +1,14 @@
+@model LoginUserViewModel
+@{ ViewData["Title"] = "ورود"; }
+<section class="box narrow">
+    <div class="eyebrow">حساب کاربری</div><h1>ورود به مدی‌لینک</h1>
+    <form method="post" asp-action="Login" class="stack">
+        <div asp-validation-summary="All"></div>
+        <input type="hidden" asp-for="ReturnUrl" />
+        <label>شماره موبایل<input asp-for="PhoneNumber" type="tel" dir="ltr" autocomplete="username" /></label>
+        <label>رمز عبور<input asp-for="Password" dir="ltr" autocomplete="current-password" /></label>
+        <label><input asp-for="RememberMe" /> مرا به خاطر بسپار</label>
+        <button>ورود به پنل</button>
+    </form>
+    <p>عضو نیستید؟ <a href="/register">ثبت‌نام کنید</a></p>
+</section>

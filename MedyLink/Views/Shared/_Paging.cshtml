@@ -1,0 +1,8 @@
+@model IPaging
+<form class="actions" method="get">
+    <input type="search" name="search" value="@Model.Search" placeholder="جست‌وجو…" aria-label="جست‌وجو" />
+    <button class="small">جست‌وجو</button>
+    @if (Model.PageId > 1) { <a href="?pageId=@(Model.PageId - 1)&search=@Uri.EscapeDataString(Model.Search ?? "")">قبلی</a> }
+    <span>@Model.PageId.ToString().Fa() از @Model.PageCount.ToString().Fa()</span>
+    @if (Model.PageId < Model.PageCount) { <a href="?pageId=@(Model.PageId + 1)&search=@Uri.EscapeDataString(Model.Search ?? "")">بعدی</a> }
+</form>

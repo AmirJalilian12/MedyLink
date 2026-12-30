@@ -1,0 +1,16 @@
+@model RegisterUserViewModel
+@{ ViewData["Title"] = "عضویت"; }
+<section class="box narrow">
+    <div class="eyebrow">شروع کار</div><h1>ساخت کارت من</h1>
+    <form method="post" asp-action="Register" class="stack">
+        <div asp-validation-summary="All"></div>
+        <div class="pair"><label>نام<input asp-for="FirstName" /></label><label>نام خانوادگی<input asp-for="LastName" /></label></div>
+        <label>حرفه<select asp-for="Profession" asp-items="Html.GetEnumSelectList<ProfessionType>()"></select></label>
+        <label>شماره موبایل<input asp-for="PhoneNumber" type="tel" dir="ltr" autocomplete="username" placeholder="09xxxxxxxxx" /></label>
+        <small>شماره ورود شما به‌صورت خودکار روی کارت نمایش داده نمی‌شود.</small>
+        <label>رمز عبور<input asp-for="Password" autocomplete="new-password" dir="ltr" placeholder="حداقل ۸ نویسه" /></label>
+        <label>تکرار رمز عبور<input asp-for="ConfirmPassword" autocomplete="new-password" dir="ltr" /></label>
+        <button>ثبت‌نام و ساخت کارت</button>
+    </form>
+    <p>قبلاً عضو شده‌اید؟ <a href="/login">ورود به پنل</a></p>
+</section>

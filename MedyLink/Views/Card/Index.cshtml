@@ -1,0 +1,351 @@
+@model PublicProfileViewModel
+
+@{
+    ViewData["Title"] = Model.DisplayName;
+
+    var sample = Model.Id == 0;
+    var path = sample ? "/sample" : "/p/" + Model.Slug;
+    var profileUrl = Site.Origin + path;
+    var specialty = Model.Specialty ?? Model.Profession.Title();
+}
+
+<link rel="stylesheet"
+      href="~/css/public-profile.css"
+      asp-append-version="true" />
+
+<section class="professional-profile"
+         dir="rtl"
+         aria-labelledby="profile-name">
+
+    <div class="professional-profile__shell">
+
+        <aside class="professional-profile__portrait-column"
+               aria-label="تصویر و مشخصات حرفه‌ای">
+
+            <div class="professional-profile__portrait-frame">
+                <div class="professional-profile__portrait">
+                    @if (Model.Avatar != null)
+                    {
+                        <img src="@(sample ? "/portrait.png" : path + "/photo")"
+                             alt="تصویر پروفایل @Model.DisplayName"
+                             decoding="async" />
+                    }
+                    else
+                    {
+                        <span class="professional-profile__initial"
+                              aria-hidden="true">@Model.DisplayName.FirstOrDefault()</span>
+                    }
+
+                    <div class="professional-profile__portrait-label"
+                         aria-hidden="true">
+                        <span>هویت حرفه‌ای</span>
+                        <span class="professional-profile__label-line"></span>
+                    </div>
+                </div>
+
+                <div class="professional-profile__portrait-footer">
+                    <div>
+                        <span class="professional-profile__footer-caption">پروفایل حرفه‌ای</span>
+                        <span class="professional-profile__footer-name">@Model.DisplayName</span>
+                    </div>
+
+                    <span class="professional-profile__footer-mark"
+                          aria-hidden="true">✳</span>
+                </div>
+            </div>
+
+            <div class="professional-profile__side-note">
+                <span class="professional-profile__side-note-line"
+                      aria-hidden="true"></span>
+                <span>اطلاعات و راه‌های ارتباطی</span>
+            </div>
+        </aside>
+
+        <div class="professional-profile__content">
+
+            <header class="professional-profile__header">
+
+                <div class="professional-profile__topline">
+                    <span class="professional-profile__eyebrow">
+                        <span class="professional-profile__eyebrow-dot"
+                              aria-hidden="true"></span>
+                        پروفایل حرفه‌ای
+                    </span>
+
+                    @if (sample)
+                    {
+                        <span class="professional-profile__sample-tag">
+                            نمونه · اطلاعات نمایشی
+                        </span>
+                    }
+                </div>
+
+                @if (!Model.IsVisible)
+                {
+                    <div class="professional-profile__private-notice">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true"
+                             focusable="false">
+                            <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            <path d="M12 14v2"></path>
+                        </svg>
+                        <span>پیش‌نمایش خصوصی</span>
+                    </div>
+                }
+
+                <h1 id="profile-name" class="professional-profile__name">
+                    @Model.DisplayName
+                </h1>
+
+                <p class="professional-profile__specialty">@specialty</p>
+
+                @if (Model.MedicalCouncilNumber != null)
+                {
+                    <div class="professional-profile__credentials">
+                        <span class="professional-profile__council">
+                            <span>شماره نظام</span>
+                            <bdi dir="auto">@Model.MedicalCouncilNumber.Fa()</bdi>
+                        </span>
+
+                        @if (Model.IsVerified)
+                        {
+                            <span class="professional-profile__verified">
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true"
+                                     focusable="false">
+                                    <path d="M12 2.8 14.5 4l2.8.2 1.1 2.6 2 2-1 2.7.2 2.8-2.2 1.8-1.2 2.5-2.8.1-2.5 1.2-2.5-1.2-2.8-.1-1.2-2.5-2.2-1.8.2-2.8-1-2.7 2-2 1.1-2.6L9.5 4 12 2.8Z"></path>
+                                    <path d="m8.7 11.6 2.1 2.1 4.5-4.5"></path>
+                                </svg>
+                                هویت تأیید شده
+                            </span>
+                        }
+                    </div>
+                }
+            </header>
+
+            <div class="professional-profile__bio">
+                <div class="professional-profile__section-heading">
+                    <span class="professional-profile__section-number"
+                          aria-hidden="true">۰۱</span>
+                    <h2>درباره</h2>
+                    <span class="professional-profile__heading-line"
+                          aria-hidden="true"></span>
+                </div>
+
+                <p>@Model.Bio</p>
+            </div>
+
+            @if (Model.IsVisible)
+            {
+                <div class="professional-profile__action-area">
+                    <div class="professional-profile__actions">
+                        <a class="professional-profile__button professional-profile__button--primary"
+                           href="@path/contact.vcf">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true"
+                                 focusable="false">
+                                <path d="M12 3v11"></path>
+                                <path d="m8 10 4 4 4-4"></path>
+                                <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"></path>
+                            </svg>
+                            <span>ذخیره مخاطب</span>
+                        </a>
+
+                        <button class="professional-profile__button professional-profile__button--secondary"
+                                type="button"
+                                data-copy="@profileUrl"
+                                aria-describedby="profile-copy-status">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true"
+                                 focusable="false">
+                                <rect x="8" y="8" width="11" height="11" rx="2"></rect>
+                                <path d="M16 8V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1"></path>
+                            </svg>
+                            <span>کپی لینک کارت</span>
+                        </button>
+                    </div>
+
+                    <p id="profile-copy-status"
+                       class="professional-profile__copy-status"
+                       role="status"
+                       aria-live="polite"></p>
+
+                    <div class="professional-profile__copy-fallback"
+                         data-copy-fallback
+                         hidden>
+                        <label for="profile-copy-url">آدرس کارت</label>
+                        <input id="profile-copy-url"
+                               type="text"
+                               value="@profileUrl"
+                               dir="ltr"
+                               readonly
+                               spellcheck="false" />
+                    </div>
+                </div>
+            }
+
+            <section class="professional-profile__section"
+                     aria-labelledby="profile-contact-heading">
+
+                <div class="professional-profile__section-heading">
+                    <span class="professional-profile__section-number"
+                          aria-hidden="true">۰۲</span>
+                    <h2 id="profile-contact-heading">راه‌های ارتباطی</h2>
+                    <span class="professional-profile__heading-line"
+                          aria-hidden="true"></span>
+                </div>
+
+                <div class="professional-profile__contact-list">
+                    @foreach (var link in Model.ContactLinks)
+                    {
+                        <a class="professional-profile__contact"
+                           href="@ProfileService.Link(link.Type, link.Value)"
+                           rel="noopener noreferrer">
+                            <span class="professional-profile__contact-label">
+                                @(link.Title ?? link.Type.Title())
+                            </span>
+
+                            <span class="professional-profile__contact-value">
+                                <bdi dir="ltr">@link.Value</bdi>
+                            </span>
+
+                            <span class="professional-profile__contact-arrow"
+                                  aria-hidden="true">↖</span>
+                        </a>
+                    }
+
+                    @if (Model.Website != null)
+                    {
+                        <a class="professional-profile__contact"
+                           href="@Model.Website"
+                           rel="noopener noreferrer">
+                            <span class="professional-profile__contact-label">
+                                وب‌سایت شخصی
+                            </span>
+
+                            <span class="professional-profile__contact-value">
+                                <bdi dir="ltr">@Model.Website</bdi>
+                            </span>
+
+                            <span class="professional-profile__contact-arrow"
+                                  aria-hidden="true">↖</span>
+                        </a>
+                    }
+                </div>
+            </section>
+
+            <section class="professional-profile__section professional-profile__workplaces"
+                     aria-labelledby="profile-workplaces-heading">
+
+                <div class="professional-profile__section-heading">
+                    <span class="professional-profile__section-number"
+                          aria-hidden="true">۰۳</span>
+                    <h2 id="profile-workplaces-heading">محل فعالیت</h2>
+                    <span class="professional-profile__heading-line"
+                          aria-hidden="true"></span>
+                </div>
+
+                <div class="professional-profile__workplace-list">
+                    @foreach (var place in Model.Workplaces)
+                    {
+                        <article class="professional-profile__workplace">
+                            <div class="professional-profile__workplace-top">
+                                <span class="professional-profile__workplace-icon"
+                                      aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.6"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         focusable="false">
+                                        <path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                        <circle cx="12" cy="10" r="2.5"></circle>
+                                    </svg>
+                                </span>
+
+                                <h3>@place.Name</h3>
+                            </div>
+
+                            <div class="professional-profile__workplace-details">
+                                <div class="professional-profile__workplace-detail">
+                                    <span>نشانی</span>
+                                    <p dir="auto">@place.Address</p>
+                                </div>
+
+                                <div class="professional-profile__workplace-detail">
+                                    <span>ساعات فعالیت</span>
+                                    <p dir="auto">@place.WorkingHours</p>
+                                </div>
+                            </div>
+
+                            <div class="professional-profile__workplace-actions">
+                                @if (place.Phone != null)
+                                {
+                                    <a href="@ProfileService.Link(ContactType.Phone, place.Phone)">
+                                        <svg viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.7"
+                                             stroke-linecap="round"
+                                             stroke-linejoin="round"
+                                             aria-hidden="true"
+                                             focusable="false">
+                                            <path d="M6.5 3.5 9 3l2 4-1.6 1.6a15 15 0 0 0 6 6L17 13l4 2-.5 2.5a2 2 0 0 1-2 1.6C11 18.7 5.3 13 4.9 5.5a2 2 0 0 1 1.6-2Z"></path>
+                                        </svg>
+                                        <bdi dir="ltr">@place.Phone</bdi>
+                                    </a>
+                                }
+
+                                @if (place.MapUrl != null)
+                                {
+                                    <a href="@place.MapUrl"
+                                       rel="noopener noreferrer">
+                                        <svg viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.7"
+                                             stroke-linecap="round"
+                                             stroke-linejoin="round"
+                                             aria-hidden="true"
+                                             focusable="false">
+                                            <path d="m21 3-7.5 18-2.8-7.7L3 10.5 21 3Z"></path>
+                                            <path d="m10.7 13.3 4.8-4.8"></path>
+                                        </svg>
+                                        <span>مسیریابی</span>
+                                        <span aria-hidden="true">↖</span>
+                                    </a>
+                                }
+                            </div>
+                        </article>
+                    }
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+
+<script src="~/js/public-profile.js"
+        asp-append-version="true"
+        defer></script>

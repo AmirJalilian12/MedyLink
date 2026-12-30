@@ -1,0 +1,11 @@
+@model OrderViewModel
+@{ ViewData["Title"] = "پرداخت آزمایشی"; }
+<section class="box narrow">
+    <h1>پرداخت آزمایشی</h1>
+    <p>اشتراک @Model.PlanTitle · @Model.Amount.Money() تومان</p>
+    <p>این تراکنش آزمایشی است و پولی جابه‌جا نمی‌شود.</p>
+    <form asp-action="Confirm" asp-route-id="@Model.Id" method="post" class="actions">
+        <button name="approve" value="true">تأیید آزمایشی</button>
+        <button name="approve" value="false" class="plain">لغو</button>
+    </form>
+</section>

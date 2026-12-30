@@ -1,0 +1,15 @@
+@model PlanViewModel
+@{ ViewData["Title"] = "ویرایش طرح"; }
+<h1>مشخصات اشتراک</h1>
+<form method="post" asp-action="EditPlan" asp-route-id="@Model.Id" class="box stack">
+    <div asp-validation-summary="All"></div>
+    <label>عنوان<input asp-for="Title" /></label>
+    <label>توضیح<textarea asp-for="Description"></textarea></label>
+    <div class="pair">
+        <label>قیمت (تومان)<input asp-for="Price" /></label>
+        <label>مدت (روز)<input asp-for="DurationDays" /></label>
+        <label>ترتیب نمایش<input asp-for="DisplayOrder" /></label>
+    </div>
+    <label><input asp-for="IsActive" /> قابل خرید</label>
+    <button>ذخیره طرح</button>
+</form>

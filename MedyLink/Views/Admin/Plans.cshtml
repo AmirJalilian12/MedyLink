@@ -1,0 +1,11 @@
+@model List<PlanViewModel>
+@{ ViewData["Title"] = "طرح‌های اشتراک"; }
+<h1>طرح‌های اشتراک</h1>
+<a class="button" href="/admin/plans/0">طرح جدید</a>
+@foreach (var plan in Model)
+{
+    <a class="box row" href="/admin/plans/@plan.Id"><strong>@plan.Title</strong>
+        <span>@plan.DurationDays.ToString().Fa() روز</span><span>@plan.Price.Money() تومان</span>
+        <span>@(plan.IsActive ? "فعال" : "غیرفعال")</span><span>ویرایش ←</span>
+    </a>
+}

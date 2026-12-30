@@ -1,0 +1,42 @@
+@model UserDashboardViewModel
+@{ ViewData["Title"] = "کارت‌های من"; }
+<h1>@Model.DisplayName</h1>
+<div class="box">
+    @if (!Model.IsPublished) { <p>کارت شما پیش‌نویس است. از <a href="/panel/edit">ویرایش پروفایل</a> نمایش عمومی را روشن کنید.</p> }
+    @if (Model.ActiveUntil == null) { <p>برای نمایش کارت به دیگران، <a href="/panel/subscription">اشتراک تهیه کنید</a>.</p> }
+    else { <p>اعتبار اشتراک تا <bdi>@Display.Date(Model.ActiveUntil)</bdi></p> }
+    @if (!Model.HasContact) { <p><a href="/panel/contacts">راه ارتباطی اضافه کنید ←</a></p> }
+    @if (Model.IsPublished && Model.ActiveUntil != null)
+    {
+        <a dir="ltr" href="/p/@Model.Slug">@Site.Origin/p/@Model.Slug</a>
+    }
+    <h3>بازدید در ۳۰ روز گذشته</h3>
+    <div class="actions">
+        @foreach (var source in Enum.GetValues<VisitSource>())
+        {
+            <span>@source.Title() : @Model.Visits.GetValueOrDefault(source).ToString().Fa()</span>
+        }
+    </div>
+</div>
+<h2>کارت‌های من</h2>
+<p>نشانی ثابت را به‌صورت URL روی تگ NFC بنویسید یا تصویر QR را برای چاپ دانلود کنید. تغییر نشانی پروفایل روی این کدها اثری ندارد.</p>
+@foreach (var card in Model.Cards)
+{
+    var url = Site.Origin + "/t/" + card.Code;
+    <div class="box row">
+        <img src="/qr/@card.Code" alt="کد QR" width="140" height="140" />
+        <div>
+            <h3>@card.Label · @(card.IsActive ? "فعال" : "غیرفعال")</h3>
+            <bdi dir="ltr">@url</bdi>
+            <div class="actions">
+                <button type="button" class="small" data-copy="@url">کپی لینک NFC</button>
+                <a href="/qr/@card.Code" download="medylink-@(card.Code).png">دانلود QR</a>
+                <span>@card.ScanCount.ToString().Fa() اسکن</span>
+            </div>
+        </div>
+    </div>
+}
+<form asp-action="Claim" method="post" class="box actions">
+    <label>اتصال کارت جدید<input name="Code" dir="ltr" required maxlength="12" placeholder="کد روی کارت" /></label>
+    <button>اتصال به حساب</button>
+</form>

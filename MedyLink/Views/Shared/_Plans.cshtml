@@ -1,0 +1,21 @@
+@model List<PlanViewModel>
+<div class="columns">
+@foreach (var plan in Model)
+{
+    <article class="box plan">
+        <h3>@plan.Title</h3><span>@plan.DurationDays.ToString().Fa() روز</span>
+        <p>@plan.Description</p><strong>@plan.Price.Money() تومان</strong>
+        @if (Context.Request.Path == "/")
+        {
+            <a class="button" href="/panel/subscription#plan-@plan.Id">انتخاب طرح ←</a>
+        }
+        else
+        {
+            <form id="plan-@plan.Id" method="post" asp-controller="Payment" asp-action="Buy" asp-route-id="@plan.Id">
+                <button>@(ViewBag.Demo == true ? "خرید آزمایشی" : "خرید اشتراک")</button>
+            </form>
+        }
+    </article>
+}
+@if (Model.Count == 0) { <p>فعلاً طرح فعالی برای خرید وجود ندارد.</p> }
+</div>

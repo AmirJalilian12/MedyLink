@@ -1,0 +1,20 @@
+@model PagingViewModel<TagViewModel>
+@{ ViewData["Title"] = "مدیریت کارت‌ها"; }
+<h1>مدیریت کارت‌ها</h1>
+<form asp-action="Generate" method="post" class="box actions">
+    <label>نام سری<input name="Label" maxlength="80" required /></label>
+    <label>تعداد<input type="number" name="Count" min="1" max="500" value="1" required /></label>
+    <button>ساخت کارت خام</button>
+</form>
+<partial name="_Paging" model="Model" />
+@foreach (var card in Model.Entities)
+{
+    <div class="box row">
+        <div><strong>@card.Label · @(card.OwnerName ?? "خام")</strong><br /><code>@card.Code</code> · @card.ScanCount.ToString().Fa() اسکن</div>
+        <a href="/qr/@card.Code" download="@(card.Code).png">دانلود QR</a>
+        <button class="plain" data-copy="@Site.Origin/t/@card.Code">کپی لینک NFC</button>
+        <form asp-action="Toggle" asp-route-code="@card.Code" method="post">
+            <button class="small">@(card.IsActive ? "غیرفعال کردن" : "فعال کردن")</button>
+        </form>
+    </div>
+}

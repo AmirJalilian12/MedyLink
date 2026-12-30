@@ -1,0 +1,13 @@
+@model PagingViewModel<OrderViewModel>
+@{ ViewData["Title"] = "سفارش‌ها"; }
+<h1>سفارش‌ها</h1>
+<partial name="_Paging" model="Model" />
+@foreach (var order in Model.Entities)
+{
+    <div class="box row">
+        <a href="/admin/users/@order.UserId">@order.UserFullName</a><bdi>@Display.Date(order.CreatedDate)</bdi>
+        <strong>@order.PlanTitle</strong><span>@order.Amount.Money() تومان</span>
+        <span>@order.Status.Title()</span><bdi>@order.RefId</bdi>
+    </div>
+}
+@if (Model.Entities.Count == 0) { <p>سفارشی یافت نشد.</p> }
