@@ -1,0 +1,65 @@
+name: Publish to Plesk
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plesk-publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 9.0.x
+      - name: Publish Windows application
+        run: dotnet publish ./MedyLink/MedyLink.csproj --configuration Release --runtime win-x64 --self-contained false -p:UseAppHost=false --output "$RUNNER_TEMP/medylink-publish"
+      - name: Add HTTP test hosting configuration
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/medylink-publish/appsettings.Staging.json" <<'EOF'
+          {
+            "PublicUrl": "http://medcode.ir",
+            "AllowHttpTest": true,
+            "AllowedHosts": "medcode.ir;www.medcode.ir;localhost"
+          }
+          EOF
+          cat > "$RUNNER_TEMP/medylink-publish/web.config" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <location path="." inheritInChildApplications="false">
+              <system.webServer>
+                <handlers>
+                  <add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModuleV2" resourceType="Unspecified" />
+                </handlers>
+                <aspNetCore processPath="dotnet" arguments=".\MedyLink.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="inprocess">
+                  <environmentVariables>
+                    <environmentVariable name="ASPNETCORE_ENVIRONMENT" value="Staging" />
+                  </environmentVariables>
+                </aspNetCore>
+              </system.webServer>
+            </location>
+          </configuration>
+          EOF
+      - name: Publish deployment branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/medylink-publish"
+          git init --initial-branch=plesk-deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit -m "Deploy ${GITHUB_SHA}"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push --force "https://github.com/${REPOSITORY}.git" HEAD:plesk-deploy
