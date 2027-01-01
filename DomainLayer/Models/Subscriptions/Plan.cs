@@ -26,29 +26,4 @@ namespace DomainLayer.Models.Subscriptions
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
     }
-
-    /// <summary>مشخصات پلن هنگام خرید کپی می‌شود تا ویرایش بعدی پلن روی سفارش اثر نگذارد.</summary>
-    public class Order : BaseEntity
-    {
-        public long UserId { get; set; }
-        public User User { get; set; } = null!;
-        public long PlanId { get; set; }
-        public Plan Plan { get; set; } = null!;
-        [MaxLength(100)] public string PlanTitle { get; set; } = "";
-        public int DurationDays { get; set; }
-        public long Amount { get; set; }
-        public OrderStatus Status { get; set; }
-        [MaxLength(100)] public string? Authority { get; set; }
-        [MaxLength(100)] public string? RefId { get; set; }
-        public DateTime? PaidDate { get; set; }
-        [Timestamp] public byte[] RowVersion { get; set; } = [];
-    }
-
-    public enum OrderStatus
-    {
-        [Display(Name = "در انتظار پرداخت")] Pending,
-        [Display(Name = "پرداخت‌شده")] Paid,
-        [Display(Name = "لغوشده")] Canceled,
-        [Display(Name = "ناموفق")] Failed
-    }
 }

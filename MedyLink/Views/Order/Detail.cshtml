@@ -1,0 +1,33 @@
+@model OrderViewModel
+@{ ViewData["Title"] = "جزئیات سفارش"; }
+<section class="box narrow">
+    <h1>جزئیات سفارش</h1>
+    <p>کد پیگیری سفارش: <strong><bdi>@Model.TrackingCode</bdi></strong></p>
+    <div class="actions">
+        <span class="tag @Model.Status">@Model.Status.Title()</span>
+        <button class="plain" data-copy="@Model.TrackingCode">کپی کد پیگیری</button>
+    </div>
+    <p>تاریخ ثبت: <bdi>@Display.Date(Model.CreatedDate)</bdi></p>
+    @if (User.IsInRole(RoleNames.Admin))
+    {
+        <p>خریدار: <a href="/admin/users/@Model.UserId">@Model.UserFullName · <bdi>@Model.UserPhoneNumber</bdi></a></p>
+    }
+    <h2>اشتراک @Model.PlanTitle</h2>
+    <p>مدت: @Model.DurationDays.ToString().Fa() روز</p>
+    <p>مبلغ: <strong>@Model.Amount.Money() تومان</strong></p>
+    @if (Model.PaidDate != null)
+    {
+        <p>تاریخ پرداخت: <bdi>@Display.Date(Model.PaidDate)</bdi></p>
+    }
+    @if (!string.IsNullOrEmpty(Model.RefId))
+    {
+        <p>شماره تراکنش درگاه: <bdi>@Model.RefId</bdi></p>
+    }
+    <div class="actions">
+        <a asp-controller="Payment" asp-action="Index">سفارش‌های من</a>
+        @if (User.IsInRole(RoleNames.Admin))
+        {
+            <a href="/admin/orders">همه سفارش‌ها</a>
+        }
+    </div>
+</section>

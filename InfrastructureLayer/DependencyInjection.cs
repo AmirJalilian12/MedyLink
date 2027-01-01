@@ -17,6 +17,7 @@ public static class DependencyInjection
         services.AddScoped<IProfileRepository, ProfileRepository>();
         services.AddScoped<ITagRepository, TagRepository>();
         services.AddScoped<ISubscriptionRepository, SubscriptionRepository>();
+        services.AddScoped<IOrderRepository, OrderRepository>();
         return services;
     }
 
@@ -24,6 +25,7 @@ public static class DependencyInjection
     {
         var database = provider.GetRequiredService<ApplicationDbContext>();
         await database.Database.EnsureCreatedAsync();
+        await database.UpgradeOrderTracking();
         if (!await database.Roles.AnyAsync())
             database.Roles.AddRange(
                 new Role { Name = RoleNames.Member, Title = "عضو" },

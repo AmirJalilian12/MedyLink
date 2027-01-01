@@ -7,56 +7,82 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] | مدی‌لینک</title>
+    <meta name="theme-color" content="#f7faff" />
+    @if (ViewData["Description"] is string description)
+    {
+        <meta name="description" content="@description" />
+    }
+    <link rel="preload" href="/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin />
+    <title>@ViewData["Title"] | مدکد</title>
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
     <script defer src="/js/site.js" asp-append-version="true"></script>
 </head>
 <body>
-<header class="top wrap">
-    <a class="brand" href="/"><img src="/mark.svg" alt="" width="38" height="38" />مدی‌لینک</a>
-    <nav id="navigation">
-        <a href="/" class="@(path == "/" ? "active" : "")">خانه</a>
-        <a href="/sample" class="@(path == "/sample" ? "active" : "")">نمونه کارت</a>
-        <a href="/#guide">نحوه کار</a><a href="/#plans">تعرفه‌ها</a>
-    </nav>
-    <div class="account">
-        @if (User.Identity?.IsAuthenticated == true)
-        {
-            @if (staff) { <a href="/admin">مدیریت</a> }
-            <a class="button small" href="/panel">پنل من</a>
-            <form method="post" asp-action="Logout" asp-controller="Account"><button class="plain">خروج</button></form>
-        }
-        else
-        {
-            <a href="/login">ورود</a><a class="button small" href="/register">ثبت‌نام</a>
-        }
-        <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="فهرست"><span></span><span></span><span></span></button>
-    </div>
-</header>
-<main class="wrap">
-    @if (TempData["SuccessMessage"] is string success) { <p class="notice" role="status">@success</p> }
-    @if (TempData["ErrorMessage"] is string error) { <p class="notice error" role="alert">@error</p> }
-    @if (path.StartsWithSegments("/admin"))
-    {
-        <nav class="bar">
-            <a href="/admin">داشبورد مدیریت</a><a href="/admin/users">اعضا</a><a href="/admin/tags">کارت‌ها</a>
-            @if (User.IsInRole(RoleNames.Admin))
+    <a class="skip" href="#main">رفتن به محتوا</a>
+    <header class="top wrap">
+        <a class="brand" href="/"><img src="/mark.svg" alt="" width="38" height="38" />مدکد</a>
+        <nav id="navigation" aria-label="فهرست اصلی">
+            <a href="/" class="@(path == "/" ? "active" : "")">خانه</a>
+            <a href="/sample" class="@(path == "/sample" ? "active" : "")">نمونه کارت</a>
+            <a href="/#guide">راهنما</a><a href="/#plans">تعرفه‌ها</a>
+        </nav>
+        <div class="account">
+            @if (User.Identity?.IsAuthenticated == true)
             {
-                <a href="/admin/plans">طرح‌های اشتراک</a><a href="/admin/orders">سفارش‌ها</a>
+                @if (staff)
+                {
+                    <a href="/admin">مدیریت</a>
+                }
+                <a class="button small" href="/panel">پنل من</a>
+                <form method="post" asp-action="Logout" asp-controller="Account"><button class="plain">خروج</button></form>
             }
-        </nav>
-    }
-    else if (path.StartsWithSegments("/panel") || path.StartsWithSegments("/payment"))
-    {
-        <nav class="bar">
-            <a href="/panel">کارت‌های من</a><a href="/panel/edit">ویرایش پروفایل</a>
-            <a href="/panel/contacts">تماس و محل کار</a><a href="/panel/subscription">اشتراک و خرید</a>
-            <a href="/panel/preview">پیش‌نمایش</a>
-        </nav>
-    }
-    @RenderBody()
-</main>
-<footer class="wrap"><a href="/">مدی‌لینک</a><span>کارت ویزیت دیجیتال کادر درمان</span><b dir="ltr">MEDYLINK</b></footer>
+            else
+            {
+                <a href="/login">ورود</a>
+
+                <a class="button small" href="/register">ساخت کارت</a>
+            }
+            <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="فهرست"><span></span><span></span><span></span></button>
+        </div>
+    </header>
+    <main class="wrap" id="main">
+        @if (TempData["SuccessMessage"] is string success)
+        {
+            <p class="notice" role="status">@success</p>
+        }
+        @if (TempData["ErrorMessage"] is string error)
+        {
+            <p class="notice error" role="alert">@error</p>
+        }
+        @if (path.StartsWithSegments("/admin"))
+        {
+            <nav class="bar">
+                <a href="/admin">داشبورد مدیریت</a><a href="/admin/users">اعضا</a><a href="/admin/tags">کارت‌ها</a>
+                @if (User.IsInRole(RoleNames.Admin))
+                {
+                    <a href="/admin/plans">طرح‌های اشتراک</a>
+
+                    <a href="/admin/orders">سفارش‌ها</a>
+                }
+            </nav>
+        }
+        else if (path.StartsWithSegments("/panel") || path.StartsWithSegments("/payment"))
+        {
+            <nav class="bar">
+                <a href="/panel">کارت‌های من</a><a href="/panel/edit">ویرایش پروفایل</a>
+                <a href="/panel/contacts">تماس و محل کار</a><a href="/panel/subscription">اشتراک و سفارش‌ها</a>
+                <a href="/panel/preview">پیش‌نمایش</a>
+            </nav>
+        }
+        @RenderBody()
+    </main>
+    <footer class="wrap footer">
+        <a class="brand" href="/"><img src="/mark.svg" alt="" width="30" height="30" />مدکد</a>
+        <span>کارت ویزیت دیجیتال کادر درمان</span>
+        <a href="/#faq">پرسش‌های متداول</a>
+        <a href="#main">بازگشت به بالا ↑</a>
+    </footer>
 </body>
 </html>

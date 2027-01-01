@@ -1,323 +1,65 @@
 @model HomeViewModel
-
 @{
     ViewData["Title"] = "کارت ویزیت دیجیتال کادر درمان";
-
-    ViewData["Description"] =
-        "با کارت ویزیت دیجیتال مدی‌لینک، تخصص، اطلاعات تماس و نشانی محل کارتان را در یک صفحه معرفی کنید و با لینک، کد QR یا NFC به اشتراک بگذارید.";
+    ViewData["Description"] = "یک صفحه برای معرفی تخصص، راه‌های ارتباطی و ساعت حضور شما در مطب. کارت خود را با لینک، QR و NFC به اشتراک بگذارید.";
+    var signedIn = User.Identity?.IsAuthenticated == true;
 }
-
-
+@section Styles {
+    <link rel="stylesheet" href="/css/home.css" asp-append-version="true" />
+}
 <section class="hero">
     <div class="intro">
-        <div class="eyebrow">مدکد برای کادر درمان</div>
-
-        <h1>
-            معرفی حرفه‌ای شما،<br />
-            <em>در یک صفحه</em>
-        </h1>
-
-        <p>
-            تخصص، نشانی محل کار و راه‌های ارتباطی خود را در یک صفحه
-            معرفی کنید. لینک کارت را برای مخاطبان بفرستید یا دسترسی
-            به آن را با کد QR و کارت مجهز به NFC آسان‌تر کنید.
-        </p>
-
+        <div class="eyebrow">
+            <svg width="42" height="24" viewBox="0 0 42 24" aria-hidden="true"><path d="M1 13h10l4-6 6 15 5-20 4 11h11"/></svg>
+            مدکد برای کادر درمان
+        </div>
+        <h1>کارت ویزیت شما،<br /><em>با یک اسکن</em></h1>
+        <p>تخصص، راه‌های تماس و ساعت حضور در مطب را در یک صفحه قرار دهید. بیماران با اسکن کد QR یا نزدیک کردن گوشی به کارت NFC شما را پیدا می‌کنند.</p>
         <div class="actions">
-            <a class="button"
-               href="@(User.Identity?.IsAuthenticated == true ? "/panel" : "/register")">
-                ساخت کارت من
-                <span aria-hidden="true">←</span>
+            <a class="button" href="@(signedIn ? "/panel" : "/register")">@(signedIn ? "مدیریت کارت من" : "ساخت کارت من")
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7 7-7-7 7-7"/></svg>
             </a>
-
-            <a class="textlink" href="/sample">
-                مشاهدهٔ نمونه کارت
-                <span aria-hidden="true">↖</span>
+            <a class="button outline" href="/sample">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0m3-6h5m-5 4h4"/></svg>
+                دیدن نمونه کارت
             </a>
         </div>
     </div>
-
-    <a href="/sample"
-       class="portrait"
-       aria-label="مشاهدهٔ کارت نمونهٔ دکتر سارا مهران">
-
-        <img class="doctor"
-             src="/portrait.png"
-             alt=""
-             fetchpriority="high" />
-
-        <div class="idcard">
-            <span class="signal" aria-hidden="true">
-                <svg viewBox="0 0 32 32" focusable="false">
-                    <path d="M6 13q2 3 0 6M11 9q5 7 0 14M16 6q7 10 0 20M21 3q9 13 0 26" />
-                </svg>
-            </span>
-
-            <div>
-                <strong>دکتر سارا مهران</strong>
-                <small>متخصص قلب و عروق</small>
-            </div>
-
-            <img src="/sample/qr"
-                 width="80"
-                 height="80"
-                 alt="" />
+    <a href="/sample" class="showcase" aria-label="مشاهده کارت نمونه دکتر سارا مهران">
+        <img class="doctor" src="/portrait.png" alt="دکتر سارا مهران" fetchpriority="high" width="1122" height="1402" />
+        <div class="scan-card">
+            <div class="scan-window"><img src="/sample/qr" width="112" height="112" alt="کد QR کارت نمونه" /></div>
+            <span>اسکن کنید</span>
         </div>
-
-        <span class="caption"
-              dir="ltr"
-              aria-hidden="true">
-            01 &nbsp; / &nbsp; MEDICAL PROFILE
-        </span>
+        <div class="identity">
+            <div><strong>دکتر سارا مهران</strong><span>متخصص قلب و عروق</span></div>
+            <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 15q2 3 0 6M15 11q5 7 0 14M20 7q7 11 0 22M25 3q9 15 0 30"/></svg>
+        </div>
     </a>
 </section>
-
-<section class="section" id="about">
-    <div class="eyebrow">معرفی مدکد</div>
-
-    <h2>یک صفحه برای معرفی و ارتباط با شما</h2>
-
-    <p>
-        وقتی بیماری نام شما را از فرد دیگری می‌شنود یا همکاری می‌خواهد
-        راه ارتباطی‌تان را داشته باشد، دسترسی به اطلاعات دقیق اهمیت دارد.
-        کارت ویزیت دیجیتال مدکد این اطلاعات را در یک صفحه کنار هم قرار
-        می‌دهد تا مخاطب برای پیدا کردن آن‌ها به چند منبع مختلف نیاز نداشته باشد.
-    </p>
-
-    <p>
-        در این صفحه می‌توانید خودتان و حوزهٔ فعالیتتان را معرفی کنید،
-        اطلاعات تماس و وب‌سایتتان را قرار دهید و نشانی و ساعات فعالیت
-        محل کارتان را در دسترس مخاطبان بگذارید.
-    </p>
+<section class="guide" id="guide" aria-label="مراحل ساخت کارت">
+    <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="10" r="6"/><path d="M3 28v-2a8 8 0 0 1 8-7h6m8 0v10m-5-5h10"/></svg>
+        <div><h2>۱. پروفایل بسازید</h2><p>عکس، تخصص و اطلاعات مطب را وارد کنید.</p></div>
+    </article>
+    <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M3 12h26M12 19l3 3 6-6"/></svg>
+        <div><h2>۲. کارت را منتشر کنید</h2><p>پس از فعال‌سازی اشتراک، نمایش عمومی را روشن کنید.</p></div>
+    </article>
+    <article>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11V5a2 2 0 0 1 2-2h6m10 0h6a2 2 0 0 1 2 2v6m0 10v6a2 2 0 0 1-2 2h-6m-10 0H5a2 2 0 0 1-2-2v-6M9 9h4v4H9zm10 0h4v4h-4zM9 19h4v4H9zm10 4v-4h4v4"/></svg>
+        <div><h2>۳. کارت را به اشتراک بگذارید</h2><p>کد QR را چاپ کنید یا لینک را روی تگ NFC بنویسید.</p></div>
+    </article>
 </section>
-
-<section class="section" id="features">
-    <div class="eyebrow">امکانات کارت</div>
-
-    <h2>اطلاعاتی که مخاطبان به آن نیاز دارند</h2>
-
-    <div class="columns">
-        <article>
-            <h3>معرفی حرفه‌ای</h3>
-
-            <p>
-                نام، عنوان شغلی، تخصص و توضیح کوتاهی دربارهٔ فعالیت
-                حرفه‌ای خود را در یک صفحه ارائه کنید.
-            </p>
-        </article>
-
-        <article>
-            <h3>راه‌های ارتباطی در یک مکان</h3>
-
-            <p>
-                اطلاعات تماس و وب‌سایت خود را در کارت قرار دهید تا
-                مخاطبان بتوانند راه ارتباطی مناسب را انتخاب کنند.
-            </p>
-        </article>
-
-        <article>
-            <h3>نشانی و اطلاعات محل کار</h3>
-
-            <p>
-                نشانی، ساعات فعالیت و شمارهٔ تماس محل کار را در صفحه
-                ثبت کنید و در صورت نیاز، لینک مسیریابی را نیز اضافه کنید.
-            </p>
-        </article>
-
-        <article>
-            <h3>ذخیرهٔ آسان اطلاعات تماس</h3>
-
-            <p>
-                مخاطبان می‌توانند اطلاعات تماس موجود در کارت را با
-                استفاده از گزینهٔ ذخیرهٔ مخاطب دریافت کنند.
-            </p>
-        </article>
-    </div>
-</section>
-
-<section class="section" id="sharing">
-    <div class="eyebrow">راه‌های اشتراک‌گذاری</div>
-
-    <h2>کارت خود را چطور در اختیار دیگران بگذارید؟</h2>
-
-    <p>
-        برای معرفی صفحهٔ خود به یک روش محدود نیستید. بسته به موقعیت،
-        می‌توانید لینک کارت را بفرستید یا از کد QR و تگ NFC استفاده کنید.
-    </p>
-
-    <div class="columns">
-        <article>
-            <h3>ارسال لینک کارت</h3>
-
-            <p>
-                لینک صفحه را در پیام‌رسان‌ها، ایمیل یا هر جایی که
-                با مخاطبان و همکارانتان در ارتباط هستید، به اشتراک بگذارید.
-            </p>
-        </article>
-
-        <article>
-            <h3>اسکن کد QR</h3>
-
-            <p>
-                کد QR کارت را چاپ کنید یا به‌صورت دیجیتال نمایش دهید.
-                مخاطب با اسکن آن می‌تواند صفحهٔ شما را باز کند.
-            </p>
-        </article>
-
-        <article>
-            <h3>استفاده از تگ NFC</h3>
-
-            <p>
-                لینک کارت را روی یک تگ یا کارت NFC بنویسید. در دستگاه‌های
-                سازگار، مخاطب می‌تواند با نزدیک کردن گوشی به تگ،
-                صفحهٔ شما را باز کند.
-            </p>
-        </article>
-    </div>
-</section>
-
-<section class="section" id="guide">
-    <div class="eyebrow">راهنمای شروع</div>
-
-    <h2>از ساخت پروفایل تا اشتراک‌گذاری کارت</h2>
-
-    <div class="columns steps">
-        <article>
-            <b aria-hidden="true">۰۱</b>
-
-            <h3>اطلاعات حرفه‌ای خود را وارد کنید</h3>
-
-            <p>
-                تصویر، عنوان شغلی، اطلاعات تماس و نشانی محل کار خود را
-                به پروفایل اضافه کنید.
-            </p>
-        </article>
-
-        <article>
-            <b aria-hidden="true">۰۲</b>
-
-            <h3>صفحهٔ خود را منتشر کنید</h3>
-
-            <p>
-                پیش‌نمایش کارت را بررسی کنید، اشتراک بگیرید و نمایش عمومی
-                صفحه را فعال کنید.
-            </p>
-        </article>
-
-        <article>
-            <b aria-hidden="true">۰۳</b>
-
-            <h3>کارت را به اشتراک بگذارید</h3>
-
-            <p>
-                لینک صفحه را ارسال کنید، کد QR آن را چاپ کنید یا لینک کارت
-                را روی تگ NFC بنویسید.
-            </p>
-        </article>
-    </div>
-</section>
-
-<section class="section" id="plans">
-    <div class="eyebrow">تعرفه‌ها</div>
-
-    <h2>اشتراک مدکد</h2>
-
-    <p>
-        طرح‌های اشتراک شامل صفحهٔ شخصی، کد QR، امکان استفاده از لینک کارت
-        با NFC و آمار بازدید هستند. جزئیات هر طرح را در ادامه بررسی کنید.
-    </p>
-
+<section id="plans" class="section">
+    <h2>تعرفه‌های اشتراک</h2>
+    <p>هر طرح شامل صفحهٔ شخصی، کد QR، لینک ثابت برای NFC و آمار بازدید است.</p>
     <partial name="_Plans" model="Model.Plans" />
 </section>
-
-<section class="section" id="faq">
-    <div class="eyebrow">پرسش‌های متداول</div>
-
-    <h2>پیش از ساخت کارت دیجیتال</h2>
-
-    <div class="stack">
-        <details class="box">
-            <summary>
-                کارت ویزیت دیجیتال کادر درمان چیست؟
-            </summary>
-
-            <p>
-                کارت ویزیت دیجیتال یک صفحهٔ آنلاین برای معرفی حرفه‌ای شماست.
-                در این صفحه می‌توانید اطلاعاتی مانند تخصص، راه‌های ارتباطی
-                و نشانی محل کارتان را در اختیار مخاطبان قرار دهید.
-            </p>
-        </details>
-
-        <details class="box">
-            <summary>
-                چطور کارت دیجیتال خود را برای دیگران ارسال کنم؟
-            </summary>
-
-            <p>
-                می‌توانید لینک کارت را مستقیماً ارسال کنید یا کد QR آن را
-                در اختیار دیگران بگذارید. همچنین می‌توانید لینک صفحه را
-                روی یک تگ NFC بنویسید.
-            </p>
-        </details>
-
-        <details class="box">
-            <summary>
-                آیا برای مشاهدهٔ کارت به NFC نیاز است؟
-            </summary>
-
-            <p>
-                خیر. مخاطبان می‌توانند صفحهٔ شما را از طریق لینک یا با
-                اسکن کد QR هم باز کنند. NFC یکی دیگر از راه‌های دسترسی
-                در دستگاه‌های سازگار است.
-            </p>
-        </details>
-
-        <details class="box">
-            <summary>
-                آیا می‌توانم اطلاعات چند محل کار را در کارت قرار دهم؟
-            </summary>
-
-            <p>
-                می‌توانید اطلاعات محل‌های فعالیت خود، از جمله نشانی،
-                ساعات فعالیت و در صورت وجود شمارهٔ تماس یا لینک مسیریابی
-                را در پروفایل ثبت کنید.
-            </p>
-        </details>
-
-        <details class="box">
-            <summary>
-                مخاطبان چطور اطلاعات تماس مرا ذخیره می‌کنند؟
-            </summary>
-
-            <p>
-                در صفحهٔ کارت، گزینهٔ «ذخیره مخاطب» برای دریافت اطلاعات
-                تماس قرار دارد. نحوهٔ افزودن مخاطب پس از دریافت فایل،
-                به دستگاه و برنامهٔ مخاطبان کاربر بستگی دارد.
-            </p>
-        </details>
-    </div>
-</section>
-
-<section class="section" id="start">
-    <div class="eyebrow">شروع کنید</div>
-
-    <h2>اطلاعات حرفه‌ای خود را یک‌جا معرفی کنید</h2>
-
-    <p>
-        کارت خود را بسازید، اطلاعاتتان را بررسی کنید و صفحه‌ای در اختیار
-        مخاطبان بگذارید که راه‌های ارتباط با شما را روشن و منظم نشان می‌دهد.
-    </p>
-
-    <div class="actions">
-        <a class="button"
-           href="@(User.Identity?.IsAuthenticated == true ? "/panel" : "/register")">
-            ساخت کارت من
-            <span aria-hidden="true">←</span>
-        </a>
-
-        <a class="textlink" href="/sample">
-            مشاهدهٔ نمونه کارت
-            <span aria-hidden="true">↖</span>
-        </a>
-    </div>
+<section class="section faq" id="faq">
+    <h2>پرسش‌های متداول</h2>
+    <details><summary>برای دیدن کارت به برنامهٔ خاصی نیاز است؟</summary><p>خیر، با باز کردن لینک یا اسکن QR، کارت در مرورگر گوشی باز می‌شود. برای استفاده از تگ، گوشی باید NFC داشته باشد.</p></details>
+    <details><summary>بعد از تغییر نشانی مطب باید QR را دوباره چاپ کنم؟</summary><p>خیر، کد دانلودشده از «کارت‌های من» ثابت است. نشانی و ساعت کار را از پنل خود ویرایش کنید.</p></details>
+    <details><summary>کدام اطلاعات من برای دیگران نمایش داده می‌شود؟</summary><p>فقط اطلاعاتی که روی کارت می‌گذارید. شمارهٔ ورود خصوصی است، مگر آنکه آن را به راه‌های تماس اضافه کنید.</p></details>
+    <details><summary>چطور چند محل کار اضافه کنم؟</summary><p>در پنل، «تماس و محل کار» را باز کنید. برای هر مرکز، نشانی، شماره، ساعت حضور و لینک نقشه را جداگانه ذخیره کنید.</p></details>
 </section>

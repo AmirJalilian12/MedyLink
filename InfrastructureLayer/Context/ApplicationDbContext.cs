@@ -27,6 +27,13 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         model.Entity<Tag>().HasIndex(tag => tag.Code).IsUnique();
         model.Entity<Tag>().Property(tag => tag.RowVersion).ValueGeneratedNever().IsConcurrencyToken();
         model.Entity<Order>().Property(order => order.RowVersion).ValueGeneratedNever().IsConcurrencyToken();
+        model.Entity<Order>().HasIndex(order => order.TrackingCode).IsUnique();
+        model.Entity<Order>().ComplexProperty(order => order.Detail, detail =>
+        {
+            detail.Property(item => item.PlanTitle).HasColumnName("PlanTitle");
+            detail.Property(item => item.DurationDays).HasColumnName("DurationDays");
+            detail.Property(item => item.Amount).HasColumnName("Amount");
+        });
         model.Entity<Order>().HasIndex(order => order.Authority).IsUnique();
         model.Entity<Subscription>().HasIndex(item => item.OrderId).IsUnique();
         model.Entity<Subscription>().HasIndex(item => new { item.UserId, item.EndDate });

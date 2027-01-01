@@ -49,4 +49,14 @@ namespace DomainLayer.ViewModels.Admin
     }
 
     public enum AdminActionResult { Success, NotFound, SelfForbidden }
+    public enum AdminUpdateResult
+    {
+        Success,
+        UserNotFound,
+        NotAllowedOnSelf,
+        NotAllowedByRole,
+        ProfileMissing,
+        MedicalCouncilNumberMissing,
+        UnknownOperation
+    }
 }

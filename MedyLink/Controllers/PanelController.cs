@@ -54,17 +54,22 @@ public sealed class PanelController(ProfileService profiles, SiteSettings site) 
             await photo.CopyToAsync(output, Token);
         }
         var result = await profiles.Save(profile, model, avatar, Token);
-        if (result != EditProfileResult.Success)
+        if (result is EditProfileResult.InvalidWebsite or EditProfileResult.SlugExist)
         {
             if (photo != null) System.IO.File.Delete(Path.Combine(site.DataDirectory, avatar!));
             ModelState.AddModelError("", result == EditProfileResult.SlugExist
-                ? "این نشانی قبلاً انتخاب شده است." : "نشانی وب‌سایت را با https:// یا http:// وارد کنید.");
+                ? "این نشانی قبلاً انتخاب شده است."
+                : "نشانی وب‌سایت را با https:// یا http:// وارد کنید.");
             return View(model);
         }
         if (model.Avatar != null && avatar != model.Avatar)
             System.IO.File.Delete(Path.Combine(site.DataDirectory, model.Avatar));
-        Notify("اطلاعات کارت ذخیره شد.");
+
+        Notify(result == EditProfileResult.IdentityReset
+            ? "ذخیره شد. چون اطلاعات هویتی تغییر کرد، نشان تأیید غیرفعال شد و پس از بازبینی مدیریت دوباره فعال می‌شود."
+            : "اطلاعات کارت ذخیره شد.");
         return RedirectToAction(nameof(Index));
+
     }
 
     [HttpGet("contacts")]

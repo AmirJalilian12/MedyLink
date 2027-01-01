@@ -29,11 +29,4 @@ namespace DomainLayer.ViewModels.Account
         [Required(ErrorMessage = ErrorMessages.Required), Compare(nameof(Password), ErrorMessage = ErrorMessages.PasswordCompare)]
         public string ConfirmPassword { get; set; } = "";
     }
-
-    public enum RegisterUserResult
-    {
-        MobileExist,
-        SmsFailed,
-        Success
-    }
 }

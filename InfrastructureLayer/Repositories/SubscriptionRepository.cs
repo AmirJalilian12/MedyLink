@@ -1,7 +1,5 @@
 using DomainLayer.Interfaces;
 using DomainLayer.Models.Subscriptions;
-using DomainLayer.ViewModels.Common;
-using DomainLayer.ViewModels.Subscriptions;
 using InfrastructureLayer.Context;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,32 +12,6 @@ public sealed class SubscriptionRepository(ApplicationDbContext context) : Repos
 
     public Task<Plan?> GetPlan(long id, CancellationToken token) => Db.Plans.SingleOrDefaultAsync(plan => plan.Id == id, token);
     public async Task AddPlan(Plan plan, CancellationToken token) => await Db.Plans.AddAsync(plan, token);
-    public async Task AddOrder(Order order, CancellationToken token) => await Db.Orders.AddAsync(order, token);
-    public Task<Order?> GetOrder(long id, CancellationToken token) => Db.Orders.SingleOrDefaultAsync(order => order.Id == id, token);
-
-    private IQueryable<OrderViewModel> Orders => Db.Orders.OrderByDescending(order => order.Id)
-        .Select(order => new OrderViewModel
-        {
-            Id = order.Id, UserId = order.UserId, UserFullName = order.User.FirstName + " " + order.User.LastName,
-            UserPhoneNumber = order.User.PhoneNumber, PlanTitle = order.PlanTitle, Amount = order.Amount,
-            RefId = order.RefId, Status = order.Status, CreatedDate = order.CreatedDate
-        });
-
-    public Task<List<OrderViewModel>> GetUserOrders(long userId, CancellationToken token) =>
-        Orders.Where(order => order.UserId == userId).ToListAsync(token);
-
-    public Task FilterOrders(PagingViewModel<OrderViewModel> filter, CancellationToken token)
-    {
-        var query = Orders;
-        if (!string.IsNullOrWhiteSpace(filter.Search))
-            query = query.Where(order => order.UserFullName.Contains(filter.Search)
-                || order.UserPhoneNumber.Contains(filter.Search) || order.RefId == filter.Search);
-        return Page(query, filter, token);
-    }
-
-    public Task<long> GetPaidAmount(DateTime since, CancellationToken token) =>
-        Db.Orders.Where(order => order.Status == OrderStatus.Paid && order.PaidDate >= since).SumAsync(order => order.Amount, token);
-
     public async Task AddSubscription(Subscription subscription, CancellationToken token) =>
         await Db.Subscriptions.AddAsync(subscription, token);
 

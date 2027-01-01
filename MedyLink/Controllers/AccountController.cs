@@ -13,7 +13,8 @@ namespace MedyLink.Controllers;
 public sealed class AccountController(IUserService users) : SiteBaseController
 {
     [HttpGet("/register")]
-    public IActionResult Register() => View(new RegisterUserViewModel());
+    public IActionResult Register() => User.Identity?.IsAuthenticated == true
+        ? Redirect("/panel") : View(new RegisterUserViewModel());
 
     [HttpPost("/register"), EnableRateLimiting("accounts")]
     public async Task<IActionResult> Register(RegisterUserViewModel model)
@@ -31,7 +32,8 @@ public sealed class AccountController(IUserService users) : SiteBaseController
     }
 
     [HttpGet("/login")]
-    public IActionResult Login(string? returnUrl) => View(new LoginUserViewModel { ReturnUrl = returnUrl });
+    public IActionResult Login(string? returnUrl) => User.Identity?.IsAuthenticated == true
+        ? Redirect("/panel") : View(new LoginUserViewModel { ReturnUrl = returnUrl });
 
     [HttpPost("/login"), EnableRateLimiting("accounts")]
     public async Task<IActionResult> Login(LoginUserViewModel model)

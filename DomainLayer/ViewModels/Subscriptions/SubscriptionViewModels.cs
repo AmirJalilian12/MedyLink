@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using DomainLayer.Models.Subscriptions;
 using DomainLayer.ViewModels.Common;
 
 namespace DomainLayer.ViewModels.Subscriptions
@@ -30,21 +29,9 @@ namespace DomainLayer.ViewModels.Subscriptions
         public bool IsActive { get; set; } = true;
     }
 
-    public class OrderViewModel
-    {
-        public long UserId { get; set; }
-        public long Id { get; set; }
-        public string UserFullName { get; set; } = "";
-        public string UserPhoneNumber { get; set; } = "";
-        public string PlanTitle { get; set; } = "";
-        public long Amount { get; set; }
-        public OrderStatus Status { get; set; }
-        public string? RefId { get; set; }
-        public DateTime CreatedDate { get; set; }
-    }
-
     public class UserSubscriptionViewModel
     {
+        public bool IsDemo { get; set; }
         public DateTime? ActiveUntil { get; set; }
         public List<PlanViewModel> Plans { get; set; } = [];
         public List<OrderViewModel> Orders { get; set; } = [];
@@ -53,7 +40,6 @@ namespace DomainLayer.ViewModels.Subscriptions
     public class HomeViewModel
     {
         public List<PlanViewModel> Plans { get; set; } = [];
-        public string? SampleSlug { get; set; }
     }
 
     public record StartPaymentResult(bool Success, string? RedirectUrl);

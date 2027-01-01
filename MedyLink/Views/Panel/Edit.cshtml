@@ -6,7 +6,7 @@
     <div asp-validation-summary="All"></div>
     <div class="pair">
         <label>نام نمایشی<input asp-for="DisplayName" /></label>
-        <label>نشانی صفحه پس از <bdi>/p/</bdi><input asp-for="Slug" dir="ltr" /></label>
+        <label>نشانی صفحه پس از <bdi dir="ltr">/p/</bdi><input asp-for="Slug" dir="ltr" /></label>
         <label>حرفه<select asp-for="Profession" asp-items="Html.GetEnumSelectList<ProfessionType>()"></select></label>
         <label>تخصص یا سمت<input asp-for="Specialty" /></label>
         <label>شماره نظام پزشکی یا پرستاری<input asp-for="MedicalCouncilNumber" dir="ltr" /></label>
@@ -15,7 +15,10 @@
     <label>درباره من<textarea asp-for="Bio" rows="5"></textarea></label>
     <label>تصویر پروفایل (PNG یا JPG تا ۲ مگابایت)<input type="file" name="photo" accept="image/png,image/jpeg" /></label>
     @if (Model.Avatar != null) { <label><input type="checkbox" name="removePhoto" value="true" /> حذف تصویر فعلی</label> }
-    @if (Model.IsVerified) { <small>تغییر نام، تخصص، حرفه، تصویر یا شماره نظام نیاز به تأیید دوباره دارد.</small> }
+    @if (Model.IsVerified) { <small>تغییر نام، تخصص، حرفه یا شماره نظام نیاز به تأیید دوباره دارد.</small> }
     <label><input asp-for="IsPublished" /> نمایش عمومی کارت</label>
-    <button>ذخیره اطلاعات</button>
+    <div class="actions">
+        <button>ذخیره اطلاعات</button>
+        <a href="/panel">بازگشت به پنل</a>
+    </div>
 </form>

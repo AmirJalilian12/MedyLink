@@ -48,20 +48,30 @@ public sealed class ProfileService(IProfileRepository profiles, ITagRepository t
         var slug = model.Slug.ToLowerInvariant();
         if (model.Website != null && !WebAddress(model.Website)) return EditProfileResult.InvalidWebsite;
         if (await profiles.IsSlugExist(slug, profile.Id, token)) return EditProfileResult.SlugExist;
-        if (profile.DisplayName != model.DisplayName || profile.Profession != model.Profession ||
-            profile.Specialty != model.Specialty || profile.MedicalCouncilNumber != model.MedicalCouncilNumber
-            || profile.Avatar != avatar) profile.IsVerified = false;
-        profile.DisplayName = model.DisplayName;
+
+        static bool Changed(string? a, string? b) =>
+            !string.Equals(a?.Trim(), b?.Trim(), StringComparison.Ordinal);
+
+        var resetVerification = profile.IsVerified && (
+            Changed(profile.DisplayName, model.DisplayName) ||
+            profile.Profession != model.Profession ||
+            Changed(profile.Specialty, model.Specialty) ||
+            Changed(profile.MedicalCouncilNumber, model.MedicalCouncilNumber));
+
+        if (resetVerification) profile.IsVerified = false;
+
+        profile.DisplayName = model.DisplayName.Trim();
         profile.Slug = slug;
         profile.Profession = model.Profession;
-        profile.Specialty = model.Specialty;
-        profile.MedicalCouncilNumber = model.MedicalCouncilNumber;
+        profile.Specialty = model.Specialty?.Trim();
+        profile.MedicalCouncilNumber = model.MedicalCouncilNumber?.Trim();
         profile.Website = model.Website;
         profile.Bio = model.Bio;
         profile.Avatar = avatar;
         profile.IsPublished = model.IsPublished;
         await profiles.SaveChanges(token);
-        return EditProfileResult.Success;
+
+        return resetVerification ? EditProfileResult.IdentityReset : EditProfileResult.Success;
     }
 
     public async Task<bool> Contact(long userId, ContactLinkViewModel model, CancellationToken token)

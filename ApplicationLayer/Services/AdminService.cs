@@ -7,14 +7,14 @@ using DomainLayer.ViewModels.Tags;
 namespace ApplicationLayer.Services;
 
 public sealed class AdminService(IUserRepository users, IProfileRepository profiles,
-    ITagRepository tags, ISubscriptionRepository subscriptions)
+    ITagRepository tags, ISubscriptionRepository subscriptions, IOrderRepository orders)
 {
     public async Task<AdminDashboardViewModel> Dashboard(bool financial, CancellationToken token) => new()
     {
         UsersCount = await users.GetUsersCount(token),
         ActiveSubscriptionsCount = await subscriptions.GetActiveSubscribersCount(token),
         WaitingVerificationCount = await profiles.GetWaitingVerificationCount(token),
-        PaidLast30Days = financial ? await subscriptions.GetPaidAmount(DateTime.UtcNow.AddDays(-30), token) : 0
+        PaidLast30Days = financial ? await orders.GetPaidAmount(DateTime.UtcNow.AddDays(-30), token) : 0
     };
 
     public async Task<UserDetailViewModel?> Details(long id, CancellationToken token)
@@ -32,20 +32,35 @@ public sealed class AdminService(IUserRepository users, IProfileRepository profi
                 { Id = role.Id, Title = role.Title, Name = role.Name }).ToList()
         };
     }
-    public async Task<bool> Update(long actor, bool admin, long id, string operation, long[] roles, CancellationToken token)
+    public async Task<AdminUpdateResult> Update(long actor, bool admin, long id, string operation, long[] roles, CancellationToken token)
     {
         var user = await users.GetUserById(id, token);
-        if (user == null || id == actor || !admin && user.UserRoles.Any(item => item.Role.Name != RoleNames.Member))
-            return false;
+        if (user == null) return AdminUpdateResult.UserNotFound;
+        if (id == actor) return AdminUpdateResult.NotAllowedOnSelf;
+        if (!admin && user.UserRoles.Any(item => item.Role.Name != RoleNames.Member))
+            return AdminUpdateResult.NotAllowedByRole;
+
         switch (operation)
         {
-            case "verify" when user.Profile != null && (user.Profile.IsVerified || user.Profile.MedicalCouncilNumber != null):
-                user.Profile.IsVerified = !user.Profile.IsVerified;
+            case "verify":
+                if (user.Profile == null) return AdminUpdateResult.ProfileMissing;
+                if (user.Profile.IsVerified)
+                {
+                    user.Profile.IsVerified = false;
+                }
+                else
+                {
+                    if (string.IsNullOrWhiteSpace(user.Profile.MedicalCouncilNumber))
+                        return AdminUpdateResult.MedicalCouncilNumberMissing;
+                    user.Profile.IsVerified = true;
+                }
                 break;
+
             case "block":
                 user.IsBlocked = !user.IsBlocked;
                 user.SecurityStamp = Guid.NewGuid().ToString("N");
                 break;
+
             case "roles" when admin:
                 foreach (var role in await users.GetRoles(token))
                 {
@@ -58,10 +73,13 @@ public sealed class AdminService(IUserRepository users, IProfileRepository profi
                 }
                 user.SecurityStamp = Guid.NewGuid().ToString("N");
                 break;
-            default: return false;
+
+            default:
+                return AdminUpdateResult.UnknownOperation;
         }
+
         await users.SaveChanges(token);
-        return true;
+        return AdminUpdateResult.Success;
     }
 
     public async Task<bool> Generate(GenerateTagsViewModel model, CancellationToken token)

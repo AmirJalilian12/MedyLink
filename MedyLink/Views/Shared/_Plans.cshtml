@@ -4,15 +4,16 @@
 {
     <article class="box plan">
         <h3>@plan.Title</h3><span>@plan.DurationDays.ToString().Fa() روز</span>
-        <p>@plan.Description</p><strong>@plan.Price.Money() تومان</strong>
+        @if (!string.IsNullOrWhiteSpace(plan.Description)) { <p>@plan.Description</p> }
+        <strong>@plan.Price.Money() تومان</strong>
         @if (Context.Request.Path == "/")
         {
-            <a class="button" href="/panel/subscription#plan-@plan.Id">انتخاب طرح ←</a>
+            <a class="button" href="/panel/subscription#plan-@plan.Id">مشاهده در پنل ←</a>
         }
-        else
+        else if (Site.PaymentsConfigured || ViewData["Demo"] is true)
         {
             <form id="plan-@plan.Id" method="post" asp-controller="Payment" asp-action="Buy" asp-route-id="@plan.Id">
-                <button>@(ViewBag.Demo == true ? "خرید آزمایشی" : "خرید اشتراک")</button>
+                <button>@(ViewData["Demo"] is true ? "خرید آزمایشی" : "خرید اشتراک")</button>
             </form>
         }
     </article>

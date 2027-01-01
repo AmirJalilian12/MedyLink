@@ -79,7 +79,7 @@ await using (var scope = app.Services.CreateAsyncScope())
             throw new InvalidOperationException("Set Admin:Phone and a unique Admin:Password (12-100 characters).");
         var admin = await services.GetRequiredService<IUserService>().RegisterUser(new RegisterUserViewModel
         {
-            FirstName = "مدیر", LastName = "مدی‌لینک", PhoneNumber = phone, Password = password
+            FirstName = "مدیر", LastName = "مدکد", PhoneNumber = phone, Password = password
         }, default, admin: true);
         if (admin == null) throw new InvalidOperationException("Use an unused phone number for initial admin.");
     }
@@ -97,6 +97,9 @@ if (!development && !httpTest)
 app.Use(async (context, next) =>
 {
     context.Response.Headers.XContentTypeOptions = "nosniff";
+    if (context.Request.Path.StartsWithSegments("/panel") || context.Request.Path.StartsWithSegments("/admin") ||
+        context.Request.Path.StartsWithSegments("/payment"))
+        context.Response.Headers.CacheControl = "no-store";
     context.Response.Headers["Referrer-Policy"] = "no-referrer";
     context.Response.Headers.ContentSecurityPolicy = "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'";
     try { await next(); }

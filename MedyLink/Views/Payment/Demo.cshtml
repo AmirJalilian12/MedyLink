@@ -2,6 +2,7 @@
 @{ ViewData["Title"] = "پرداخت آزمایشی"; }
 <section class="box narrow">
     <h1>پرداخت آزمایشی</h1>
+    <p>کد پیگیری سفارش: <bdi>@Model.TrackingCode</bdi></p>
     <p>اشتراک @Model.PlanTitle · @Model.Amount.Money() تومان</p>
     <p>این تراکنش آزمایشی است و پولی جابه‌جا نمی‌شود.</p>
     <form asp-action="Confirm" asp-route-id="@Model.Id" method="post" class="actions">

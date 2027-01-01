@@ -1,41 +1,38 @@
 @model ContactType
 @if (Model is ContactType.Bale or ContactType.Eitaa)
 {
-    <img src="@(Model == ContactType.Bale ? "/bale.ico" : "/eitaa.ico")" width="24" height="24" alt="" />
+    <img class="ml-contact-icon" src="@(Model == ContactType.Bale ? "/bale.ico" : "/eitaa.ico")" alt="" width="24" height="24" />
+    return;
 }
-else
-{
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        @switch (Model)
-        {
-            case ContactType.Telegram:
-                <circle cx="12" cy="12" r="11" fill="#229ed9" stroke="none"/>
-                <path fill="white" stroke="none" d="M5 11.6 18 6.5q1-.4.7 1l-2 10q-.2 1-1.3.4l-5-3.6 5.4-5.1-7.1 4.4L5 12.4q-1-.4 0-.8Z"/>
-                break;
-            case ContactType.WhatsApp:
-                <path fill="#16ad60" stroke="none" d="M1 23l1.6-5.6a10.7 10.7 0 1 1 4 4Z"/>
-                <path stroke="white" stroke-width="3" d="M7.5 8l.6 1.4-.5.7q1.8 4 6.1 5.7l.9-.8 1.6.7"/>
-                break;
-            case ContactType.Instagram:
-                <g stroke="#d52e77" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.7" cy="6.3" r=".35"/></g>
-                break;
-            case ContactType.LinkedIn:
-                <rect x="1" y="1" width="22" height="22" rx="3" stroke="none" fill="#0a66c2"/>
-                <path stroke="white" stroke-width="3" stroke-linecap="butt" d="M6 10v9m0-14v3m5 2v9m0-5a3.5 3.5 0 0 1 7 0v5"/>
-                break;
-            case ContactType.Email:
-                <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
-                break;
-            case ContactType.Phone:
-            case ContactType.Mobile:
-                <path d="M5 3h3l2 5-2 2q2 4 6 6l2-2 5 2v3q0 3-4 2Q5 18 3 7q-1-4 2-4Z"/>
-                break;
-            case ContactType.Booking:
-                <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>
-                break;
-            default:
-                <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
-                break;
-        }
-    </svg>
-}
+<svg class="ml-contact-icon" viewBox="0 0 24 24" width="24" height="24"
+     fill="currentColor" aria-hidden="true" focusable="false">
+    @switch (Model)
+    {
+        case ContactType.Telegram:
+            <circle cx="12" cy="12" r="11" />
+            <path fill="#fff" d="M5.3 11.7 18 6.7q1-.4.7 1l-2 9.8q-.2 1-1.3.4l-4.9-3.5 5.3-5-7 4.3-3.4-1q-1-.4 0-.9z" />
+            break;
+        case ContactType.WhatsApp:
+            <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.85c0 1.9.53 3.66 1.45 5.16L2 22l5.13-1.6a9.8 9.8 0 0 0 4.9 1.3h.01c5.44 0 9.85-4.4 9.85-9.85C21.89 6.4 17.48 2 12.04 2zm0 17.9h-.01a8.1 8.1 0 0 1-4.12-1.13l-.3-.17-3.05.95.98-2.98-.19-.31a8.1 8.1 0 0 1-1.24-4.32c0-4.5 3.66-8.15 8.16-8.15 2.18 0 4.23.85 5.77 2.39a8.1 8.1 0 0 1 2.38 5.77c0 4.5-3.66 8.15-8.38 8.15z" />
+            break;
+        case ContactType.Instagram:
+            <path d="M12 2.2c-2.66 0-3 .01-4.04.06-1.04.05-1.75.21-2.37.46-.64.25-1.19.58-1.73 1.12-.54.54-.87 1.09-1.12 1.73-.25.62-.41 1.33-.46 2.37C2.21 9 2.2 9.34 2.2 12s.01 3 .06 4.04c.05 1.04.21 1.75.46 2.37.25.64.58 1.19 1.12 1.73.54.54 1.09.87 1.73 1.12.62.25 1.33.41 2.37.46 1.04.05 1.38.06 4.04.06s3-.01 4.04-.06c1.04-.05 1.75-.21 2.37-.46a4.8 4.8 0 0 0 1.73-1.12c.54-.54.87-1.09 1.12-1.73.25-.62.41-1.33.46-2.37.05-1.04.06-1.38.06-4.04s-.01-3-.06-4.04c-.05-1.04-.21-1.75-.46-2.37a4.8 4.8 0 0 0-1.12-1.73 4.8 4.8 0 0 0-1.73-1.12c-.62-.25-1.33-.41-2.37-.46C15 2.21 14.66 2.2 12 2.2zm0 1.8c2.61 0 2.92.01 3.95.06.95.04 1.47.2 1.81.34.46.18.79.39 1.13.73.34.34.55.67.73 1.13.14.34.3.86.34 1.81.05 1.03.06 1.34.06 3.95s-.01 2.92-.06 3.95c-.04.95-.2 1.47-.34 1.81-.18.46-.39.79-.73 1.13-.34.34-.67.55-1.13.73-.34.14-.86.3-1.81.34-1.03.05-1.34.06-3.95.06s-2.92-.01-3.95-.06c-.95-.04-1.47-.2-1.81-.34a3 3 0 0 1-1.13-.73 3 3 0 0 1-.73-1.13c-.14-.34-.3-.86-.34-1.81C4.01 14.92 4 14.61 4 12s.01-2.92.06-3.95c.04-.95.2-1.47.34-1.81.18-.46.39-.79.73-1.13.34-.34.67-.55 1.13-.73.34-.14.86-.3 1.81-.34C9.08 4.01 9.39 4 12 4zm0 3.06A4.94 4.94 0 1 0 16.94 12 4.94 4.94 0 0 0 12 7.06zm0 8.15A3.21 3.21 0 1 1 15.21 12 3.21 3.21 0 0 1 12 15.21zm6.3-8.35a1.15 1.15 0 1 1-1.15-1.15 1.15 1.15 0 0 1 1.15 1.15z" />
+            break;
+        case ContactType.LinkedIn:
+            <path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM2.4 21h5.16V9.5H2.4V21zM9.5 9.5V21h5.16v-6.2c0-3.3 4.3-3.57 4.3 0V21H24V13.1c0-6.3-7.06-6.07-9.34-2.97V9.5H9.5z" />
+            break;
+        case ContactType.Email:
+            <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm.9 2L12 12.2 20.1 7H3.9zM4 8.6V17h16V8.6l-7.4 4.8a1.1 1.1 0 0 1-1.2 0L4 8.6z" />
+            break;
+        case ContactType.Phone:
+        case ContactType.Mobile:
+            <path d="M6.6 2.5c.5 0 .95.3 1.13.76l1.1 2.7c.16.4.08.86-.2 1.18L7.5 8.4a13.4 13.4 0 0 0 6.1 6.1l1.26-1.13c.32-.28.78-.36 1.18-.2l2.7 1.1c.46.18.76.63.76 1.13v3.1c0 .7-.56 1.25-1.25 1.25C10.3 19.75 3.25 12.7 3.25 4.75c0-.7.56-1.25 1.25-1.25h2.1z" />
+            break;
+        case ContactType.Booking:
+            <path d="M7 2v2H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1V2h-2v2H9V2H7zm11 6v11H6V8h12zm-6 1.6-3.3 3.3 1.4 1.4 1.9-1.9 3.9 3.9 1.4-1.4-5.3-5.3z" />
+            break;
+        default:
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z" />
+            break;
+    }
+</svg>

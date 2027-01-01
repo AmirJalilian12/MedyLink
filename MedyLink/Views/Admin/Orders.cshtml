@@ -1,13 +1,15 @@
 @model PagingViewModel<OrderViewModel>
 @{ ViewData["Title"] = "سفارش‌ها"; }
 <h1>سفارش‌ها</h1>
+<p>جست‌وجو با کد پیگیری سفارش، شماره تراکنش، نام یا موبایل خریدار</p>
 <partial name="_Paging" model="Model" />
 @foreach (var order in Model.Entities)
 {
     <div class="box row">
+        <a asp-controller="Order" asp-action="Detail" asp-route-trackingCode="@order.TrackingCode">جزئیات سفارش · <bdi>@order.TrackingCode</bdi></a>
         <a href="/admin/users/@order.UserId">@order.UserFullName</a><bdi>@Display.Date(order.CreatedDate)</bdi>
         <strong>@order.PlanTitle</strong><span>@order.Amount.Money() تومان</span>
-        <span>@order.Status.Title()</span><bdi>@order.RefId</bdi>
+        <span class="tag @order.Status">@order.Status.Title()</span>
     </div>
 }
 @if (Model.Entities.Count == 0) { <p>سفارشی یافت نشد.</p> }

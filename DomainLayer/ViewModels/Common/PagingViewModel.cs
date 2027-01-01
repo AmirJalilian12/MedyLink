@@ -30,7 +30,6 @@ namespace DomainLayer.ViewModels.Common
     {
         // ارقام فارسی و عربی هم پذیرفته و در سرویس به لاتین تبدیل می‌شوند
         public const string Mobile = "^[0۰٠][9۹٩][0-9۰-۹٠-٩]{9}$";
-        public const string Code = "^[0-9۰-۹٠-٩]{6}$";
         public const string Slug = "^[a-zA-Z0-9][a-zA-Z0-9\\-]{1,38}[a-zA-Z0-9]$";
     }
 }

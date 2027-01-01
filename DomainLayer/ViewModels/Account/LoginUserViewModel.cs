@@ -18,12 +18,4 @@ namespace DomainLayer.ViewModels.Account
 
         public string? ReturnUrl { get; set; }
     }
-
-    public enum LoginUserResult
-    {
-        NotFound,
-        NotActive,
-        Success,
-        IsBlocked
-    }
 }

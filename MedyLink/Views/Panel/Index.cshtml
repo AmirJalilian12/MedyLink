@@ -1,36 +1,67 @@
 @model UserDashboardViewModel
-@{ ViewData["Title"] = "کارت‌های من"; }
+@{
+    ViewData["Title"] = "کارت‌های من";
+    var visible = Model.IsPublished && Model.ActiveUntil != null;
+}
+<div class="eyebrow">نمای کلی کارت</div>
 <h1>@Model.DisplayName</h1>
-<div class="box">
-    @if (!Model.IsPublished) { <p>کارت شما پیش‌نویس است. از <a href="/panel/edit">ویرایش پروفایل</a> نمایش عمومی را روشن کنید.</p> }
-    @if (Model.ActiveUntil == null) { <p>برای نمایش کارت به دیگران، <a href="/panel/subscription">اشتراک تهیه کنید</a>.</p> }
-    else { <p>اعتبار اشتراک تا <bdi>@Display.Date(Model.ActiveUntil)</bdi></p> }
-    @if (!Model.HasContact) { <p><a href="/panel/contacts">راه ارتباطی اضافه کنید ←</a></p> }
-    @if (Model.IsPublished && Model.ActiveUntil != null)
-    {
-        <a dir="ltr" href="/p/@Model.Slug">@Site.Origin/p/@Model.Slug</a>
-    }
-    <h3>بازدید در ۳۰ روز گذشته</h3>
+<section class="box">
     <div class="actions">
-        @foreach (var source in Enum.GetValues<VisitSource>())
+        <h3>نمایش عمومی</h3>
+        <span class="tag @(visible ? "Paid" : "")">@(visible ? "منتشر شده" : !Model.IsPublished ? "پیش‌نویس" : "نیاز به اشتراک")</span>
+    </div>
+    @if (!Model.IsPublished)
+    {
+        <p>پس از تکمیل اطلاعات، در <a href="/panel/edit">ویرایش پروفایل</a> نمایش عمومی را روشن کنید.</p>
+    }
+    @if (Model.ActiveUntil == null)
+    {
+        <p>برای نمایش کارت به دیگران، <a href="/panel/subscription">اشتراک خود را فعال کنید</a>.</p>
+    }
+    else
+    {
+        <p>اعتبار اشتراک تا <bdi>@Display.Date(Model.ActiveUntil)</bdi></p>
+    }
+    @if (!Model.HasContact)
+    {
+        <p><a href="/panel/contacts">افزودن راه ارتباطی</a> برای تماس مستقیم با شما</p>
+    }
+    <div class="actions">
+        @if (visible)
         {
-            <span>@source.Title() : @Model.Visits.GetValueOrDefault(source).ToString().Fa()</span>
+            <button type="button" class="small" data-copy="@Site.Origin/p/@Model.Slug">کپی لینک عمومی</button>
+            <a href="/p/@Model.Slug">دیدن کارت</a>
+        }
+        else
+        {
+            <a class="button small" href="/panel/edit">ویرایش پروفایل</a>
+            <a href="/panel/preview">پیش‌نمایش کارت</a>
         }
     </div>
-</div>
+</section>
+<h2>بازدید در ۳۰ روز گذشته</h2>
+<dl class="visits">
+    @foreach (var source in Enum.GetValues<VisitSource>())
+    {
+        <div>
+            <dt>@source.Title()</dt>
+            <dd>@Model.Visits.GetValueOrDefault(source).ToString().Fa()</dd>
+        </div>
+    }
+</dl>
 <h2>کارت‌های من</h2>
-<p>نشانی ثابت را به‌صورت URL روی تگ NFC بنویسید یا تصویر QR را برای چاپ دانلود کنید. تغییر نشانی پروفایل روی این کدها اثری ندارد.</p>
+<p>لینک ثابت را روی تگ NFC بنویسید یا کد QR را چاپ کنید. با تغییر نشانی پروفایل نیازی به چاپ دوباره نیست.</p>
 @foreach (var card in Model.Cards)
 {
     var url = Site.Origin + "/t/" + card.Code;
     <div class="box row">
-        <img src="/qr/@card.Code" alt="کد QR" width="140" height="140" />
+        <img src="/qr/@card.Code" alt="کد QR برای @card.Label" width="140" height="140" />
         <div>
             <h3>@card.Label · @(card.IsActive ? "فعال" : "غیرفعال")</h3>
             <bdi dir="ltr">@url</bdi>
             <div class="actions">
                 <button type="button" class="small" data-copy="@url">کپی لینک NFC</button>
-                <a href="/qr/@card.Code" download="medylink-@(card.Code).png">دانلود QR</a>
+                <a href="/qr/@card.Code" download="medcode-@(card.Code).png">دانلود QR</a>
                 <span>@card.ScanCount.ToString().Fa() اسکن</span>
             </div>
         </div>

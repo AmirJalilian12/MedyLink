@@ -38,5 +38,5 @@ namespace DomainLayer.ViewModels.Profiles
         public bool IsVerified { get; set; }
     }
 
-    public enum EditProfileResult { Success, NotFound, SlugExist, InvalidWebsite }
+    public enum EditProfileResult { Success, SlugExist, InvalidWebsite, IdentityReset }
 }

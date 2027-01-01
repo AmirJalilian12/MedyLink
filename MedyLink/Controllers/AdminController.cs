@@ -12,7 +12,7 @@ namespace MedyLink.Controllers;
 
 [Authorize(Roles = RoleNames.Staff), Route("admin")]
 public sealed class AdminController(AdminService admin, IUserRepository users, ITagRepository tags,
-    SubscriptionService plans, ISubscriptionRepository subscriptions) : SiteBaseController
+    SubscriptionService plans, ISubscriptionRepository subscriptions, IOrderRepository orders) : SiteBaseController
 {
     private bool IsAdmin => User.IsInRole(RoleNames.Admin);
 
@@ -35,10 +35,23 @@ public sealed class AdminController(AdminService admin, IUserRepository users, I
     public async Task<IActionResult> Update(long id, string operation, long[] selectedRoles)
     {
         if (!IsAdmin && operation == "roles") return Forbid();
-        var saved = await admin.Update(UserId, IsAdmin, id, operation, selectedRoles, Token);
-        Notify(saved ? "تغییرات ثبت شد." : "این تغییر مجاز نیست یا اطلاعات کامل نیست.", saved);
+        var result = await admin.Update(UserId, IsAdmin, id, operation, selectedRoles, Token);
+
+        var message = result switch
+        {
+            AdminUpdateResult.Success => "تغییرات ثبت شد.",
+            AdminUpdateResult.NotAllowedOnSelf => "برای حساب خودتان امکان این تغییر وجود ندارد.",
+            AdminUpdateResult.NotAllowedByRole => "تغییر حساب‌های مدیریتی فقط توسط مدیر امکان‌پذیر است.",
+            AdminUpdateResult.ProfileMissing => "این کاربر پروفایل حرفه‌ای ندارد.",
+            AdminUpdateResult.MedicalCouncilNumberMissing => "برای تأیید هویت، ابتدا شمارهٔ نظام پزشکی کاربر باید ثبت شود.",
+            AdminUpdateResult.UnknownOperation => "این تغییر پشتیبانی نمی‌شود.",
+            _ => "کاربر یافت نشد."
+        };
+
+        Notify(message, result == AdminUpdateResult.Success);
         return RedirectToAction(nameof(Details), new { id });
     }
+
 
     [Authorize(Roles = RoleNames.Admin), HttpPost("grant")]
     public async Task<IActionResult> Grant(GrantSubscriptionViewModel model)
@@ -97,7 +110,7 @@ public sealed class AdminController(AdminService admin, IUserRepository users, I
     public async Task<IActionResult> Orders(string? search, int pageId = 1)
     {
         var filter = new PagingViewModel<OrderViewModel> { Search = search, PageId = pageId };
-        await subscriptions.FilterOrders(filter, Token);
+        await orders.FilterOrders(filter, Token);
         return View(filter);
     }
 }

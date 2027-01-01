@@ -1,10 +1,5 @@
 namespace DomainLayer.Interfaces
 {
-    public interface ISmsSender
-    {
-        Task<bool> SendVerifyCode(string phoneNumber, string code, CancellationToken cancellationToken);
-    }
-
     public interface IPaymentGateway
     {
         /// <param name="amount">تومان</param>

@@ -42,6 +42,4 @@ namespace DomainLayer.ViewModels.Profiles
         [Display(Name = "پیوند نقشه"), MaxLength(500, ErrorMessage = ErrorMessages.MaxLength)]
         public string? MapUrl { get; set; }
     }
-
-    public enum SaveItemResult { Success, NotFound, InvalidValue, LimitReached }
 }

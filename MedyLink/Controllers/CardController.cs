@@ -43,7 +43,6 @@ public sealed class CardController(ProfileService profiles, ITagRepository tags,
         DisplayName = "دکتر سارا مهران", Specialty = "متخصص قلب و عروق", Slug = "sample",
         Avatar = "portrait.png", IsVisible = true, Profession = ProfessionType.Physician,
         Bio = "در زمینهٔ پیشگیری، تشخیص و درمان بیماری‌های قلبی فعالیت می‌کنم. برای هماهنگی وقت ویزیت با مطب تماس بگیرید.",
-        Website = "https://example.com",
         ContactLinks = [
             new() { Type = ContactType.Phone, Value = "02100000000", Title = "تماس با مطب" },
             new() { Type = ContactType.Email, Value = "sara@example.com" }
