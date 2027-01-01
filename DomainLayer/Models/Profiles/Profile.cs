@@ -26,6 +26,7 @@ namespace DomainLayer.Models.Profiles
         public ICollection<ContactLink> ContactLinks { get; set; } = new List<ContactLink>();
         public ICollection<Workplace> Workplaces { get; set; } = new List<Workplace>();
         public ICollection<Tag> Tags { get; set; } = new List<Tag>();
+        public ICollection<ProfileMedia> Media { get; set; } = new List<ProfileMedia>();
     }
 
     public enum ProfessionType

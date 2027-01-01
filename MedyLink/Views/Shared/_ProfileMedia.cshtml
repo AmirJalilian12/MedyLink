@@ -1,0 +1,102 @@
+@model PublicProfileViewModel
+@{
+    var manage = ViewData["ManageMedia"] is true;
+    var root = $"/p/{Model.Slug}/media/";
+    var sections = new[]
+    {
+        (Kind: MediaKind.Audio, Title: "معرفی صوتی", Accept: ".mp3,.m4a,.wav", Limit: 8, Hint: "MP3، M4A یا WAV تا ۸ مگابایت"),
+        (Kind: MediaKind.Video, Title: "معرفی ویدیویی", Accept: ".mp4,.webm", Limit: 24, Hint: "MP4 یا WebM تا ۲۴ مگابایت"),
+        (Kind: MediaKind.Gallery, Title: "گالری تصاویر", Accept: ".jpg,.jpeg,.png,.webp", Limit: 3, Hint: "JPG، PNG یا WebP، هر عکس تا ۳ مگابایت")
+    };
+}
+<div class="profile-media @(manage ? "manage-media" : "")">
+    @foreach (var section in sections)
+    {
+        var items = Model.Media.Where(item => item.Kind == section.Kind).ToList();
+        if (!manage && items.Count == 0) continue;
+        var gallery = section.Kind == MediaKind.Gallery;
+        var remaining = gallery ? ProfileMedia.GalleryLimit - items.Count : 1;
+        <section class="media-section @(section.Kind) @(manage ? "box" : "")">
+            <h2>
+                @if (gallery)
+                {
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-5 4 4 3-3 5 5"/><circle cx="15" cy="9" r="1.4"/></svg>
+                }
+                else if (section.Kind == MediaKind.Audio)
+                {
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>
+                }
+                else
+                {
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg>
+                }
+                @(section.Title)
+                @if (gallery && manage) { <span class="tag">@items.Count.ToString().Fa() از ۸</span> }
+            </h2>
+            @if (manage) { <p>@(section.Hint)</p> }
+            @if (items.Count > 0)
+            {
+                <div class="@(gallery ? "gallery-grid" : "media-player")">
+                    @for (var index = 0; index < items.Count; index++)
+                    {
+                        var file = items[index];
+                        var url = root + file.FileName;
+                        var label = gallery ? $"تصویر {(index + 1).ToString().Fa()} از گالری {Model.DisplayName}" : section.Title;
+                        <div>
+                            @if (gallery)
+                            {
+                                <a href="@url" class="gallery-photo" aria-haspopup="dialog">
+                                    <img alt="@label" src="@url" loading="lazy" decoding="async" />
+                                </a>
+                            }
+                            else if (section.Kind == MediaKind.Audio)
+                            {
+                                <audio aria-label="@label" controls preload="none" src="@url"></audio>
+                            }
+                            else
+                            {
+                                <video aria-label="@label" controls playsinline preload="metadata" src="@url"></video>
+                            }
+                            @if (manage)
+                            {
+                                <form method="post" asp-controller="Media" asp-action="Remove" class="media-remove">
+                                    <input type="hidden" name="fileName" value="@file.FileName" />
+                                    <button class="small plain danger" aria-label="حذف @label">حذف</button>
+                                </form>
+                            }
+                        </div>
+                    }
+                </div>
+                @if (gallery)
+                {
+                    <dialog class="gallery-viewer" aria-label="نمایش تصاویر">
+                        <div class="viewer-bar">
+                            <span aria-live="polite"></span>
+                            <form method="dialog"><button class="small" autofocus>بستن ×</button></form>
+                        </div>
+                        <img alt="" />
+                        @if (items.Count > 1)
+                        {
+                            <div class="viewer-bar">
+                                <button type="button" data-move="-1">→ قبلی</button>
+                                <button type="button" data-move="1">بعدی ←</button>
+                            </div>
+                        }
+                    </dialog>
+                }
+            }
+            @if (manage && remaining > 0)
+            {
+                <form method="post" asp-controller="Media" asp-action="Upload" enctype="multipart/form-data" class="media-upload">
+                    <input type="hidden" name="kind" value="@(section.Kind)" />
+                    <label>
+                        @(gallery ? "انتخاب یک یا چند عکس" : "انتخاب فایل " + section.Title)
+                        <input type="file" name="files" accept="@(section.Accept)" required multiple="@gallery"
+                               data-limit="@(section.Limit)" data-count="@remaining" />
+                    </label>
+                    <button class="small">@(gallery ? "افزودن عکس" : items.Count == 0 ? "بارگذاری" : "جایگزینی")</button>
+                </form>
+            }
+        </section>
+    }
+</div>

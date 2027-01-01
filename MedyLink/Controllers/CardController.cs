@@ -3,6 +3,7 @@ using ApplicationLayer.Services;
 using DomainLayer.Interfaces;
 using DomainLayer.Models.Profiles;
 using DomainLayer.ViewModels.Profiles;
+using MedyLink.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using QRCoder;
@@ -66,8 +67,7 @@ public sealed class CardController(ProfileService profiles, ITagRepository tags,
     private IActionResult QrImage(string path) =>
         File(PngByteQRCodeHelper.GetQRCode(site.Origin + path, QRCodeGenerator.ECCLevel.Q, 12), "image/png");
 
-    [HttpGet("/p/{slug}/photo")]
-    public async Task<IActionResult> Photo(string slug)
+    private async Task<PublicProfileViewModel?> VisibleCard(string slug)
     {
         var card = await profiles.Read(slug, Token);
         if (card == null && User.Identity?.IsAuthenticated == true)
@@ -75,6 +75,24 @@ public sealed class CardController(ProfileService profiles, ITagRepository tags,
             var mine = await profiles.Mine(UserId, Token);
             if (mine.Slug == slug) card = ProfileService.Map(mine);
         }
+        return card;
+    }
+
+    [HttpGet("/p/{slug}/media/{fileName}")]
+    public async Task<IActionResult> Media(string slug, string fileName, [FromServices] ProfileMediaStore store)
+    {
+        var card = await VisibleCard(slug);
+        var item = card?.Media.SingleOrDefault(media => media.FileName == fileName);
+        if (item == null || ProfileMediaStore.ContentType(item.FileName) is not { } type) return NotFound();
+        var path = store.FilePath(item.FileName);
+        if (!System.IO.File.Exists(path)) return NotFound();
+        return PhysicalFile(path, type, enableRangeProcessing: true);
+    }
+
+    [HttpGet("/p/{slug}/photo")]
+    public async Task<IActionResult> Photo(string slug)
+    {
+        var card = await VisibleCard(slug);
         if (card?.Avatar == null) return NotFound();
         return PhysicalFile(Path.Combine(site.DataDirectory, card.Avatar),
             card.Avatar.EndsWith(".png") ? "image/png" : "image/jpeg");

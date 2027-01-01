@@ -24,6 +24,8 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         model.Entity<UserRole>().HasIndex(item => new { item.UserId, item.RoleId }).IsUnique();
         model.Entity<Profile>().HasIndex(profile => profile.Slug).IsUnique();
         model.Entity<Profile>().Property(profile => profile.IsVerified).IsConcurrencyToken();
+        model.Entity<ProfileMedia>().ToTable("ProfileMedia").HasKey(item => new { item.ProfileId, item.Kind, item.Position });
+        model.Entity<ProfileMedia>().Property(item => item.FileName).IsConcurrencyToken();
         model.Entity<Tag>().HasIndex(tag => tag.Code).IsUnique();
         model.Entity<Tag>().Property(tag => tag.RowVersion).ValueGeneratedNever().IsConcurrencyToken();
         model.Entity<Order>().Property(order => order.RowVersion).ValueGeneratedNever().IsConcurrencyToken();

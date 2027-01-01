@@ -8,7 +8,8 @@ namespace InfrastructureLayer.Repositories;
 public sealed class ProfileRepository(ApplicationDbContext context) : Repository(context), IProfileRepository
 {
     private IQueryable<Profile> Profiles => Db.Profiles.Include(profile => profile.User)
-        .Include(profile => profile.Workplaces).Include(profile => profile.ContactLinks).AsSplitQuery();
+        .Include(profile => profile.Workplaces).Include(profile => profile.ContactLinks)
+        .Include(profile => profile.Media).AsSplitQuery();
 
     public Task<Profile?> GetByUserId(long userId, CancellationToken token) =>
         Profiles.SingleOrDefaultAsync(profile => profile.UserId == userId, token);

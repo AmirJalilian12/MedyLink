@@ -1,0 +1,14 @@
+@model PublicProfileViewModel
+@{
+    ViewData["Title"] = "معرفی و گالری";
+    ViewData["ManageMedia"] = true;
+}
+@section Styles {
+    <link rel="stylesheet" href="/css/media.css" asp-append-version="true" />
+    <script defer src="/js/media.js" asp-append-version="true"></script>
+}
+<div class="eyebrow">کارت @Model.DisplayName</div>
+<h1>معرفی و گالری</h1>
+<p>از تخصص و شیوهٔ کارتان بگویید و فضای محل کارتان را نشان دهید. فایل‌ها روی کارت منتشرشده قابل مشاهده‌اند. از بارگذاری اطلاعات بیماران خودداری کنید.</p>
+<partial name="_ProfileMedia" model="Model" />
+<a class="button outline small" href="/panel/preview">پیش‌نمایش کارت</a>

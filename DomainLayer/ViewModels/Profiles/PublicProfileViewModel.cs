@@ -2,6 +2,8 @@ using DomainLayer.Models.Profiles;
 
 namespace DomainLayer.ViewModels.Profiles
 {
+    public record ProfileMediaViewModel(MediaKind Kind, string FileName);
+
     public class PublicProfileViewModel
     {
         public long Id { get; set; }
@@ -14,6 +16,7 @@ namespace DomainLayer.ViewModels.Profiles
         public string? Bio { get; set; }
         public string? Website { get; set; }
         public string? Avatar { get; set; }
+        public List<ProfileMediaViewModel> Media { get; set; } = [];
         public bool IsVerified { get; set; }
         /// <summary>منتشرشده، دارای اشتراک فعال و متعلق به کاربر غیرمسدود</summary>
         public bool IsVisible { get; set; }

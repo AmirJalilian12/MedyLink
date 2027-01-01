@@ -33,6 +33,7 @@ if (!Uri.TryCreate(origin, UriKind.Absolute, out var address) || address.Absolut
 var data = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
 Directory.CreateDirectory(data);
 builder.Services.AddSingleton(new SiteSettings(origin, data, !string.IsNullOrWhiteSpace(config["Payment:MerchantId"])));
+builder.Services.AddScoped<MedyLink.Services.ProfileMediaStore>();
 builder.Services.AddInfrastructure(config.GetConnectionString("Default") ??
     $"Data Source={Path.Combine(data, development ? "development.db" : "medylink.db")}");
 builder.Services.AddApplication();

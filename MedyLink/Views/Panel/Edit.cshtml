@@ -14,6 +14,7 @@
     </div>
     <label>درباره من<textarea asp-for="Bio" rows="5"></textarea></label>
     <label>تصویر پروفایل (PNG یا JPG تا ۲ مگابایت)<input type="file" name="photo" accept="image/png,image/jpeg" /></label>
+    <small>برای افزودن صدا، ویدیو و عکس‌های بیشتر، پس از ذخیره به <a href="/panel/media">معرفی و گالری</a> بروید.</small>
     @if (Model.Avatar != null) { <label><input type="checkbox" name="removePhoto" value="true" /> حذف تصویر فعلی</label> }
     @if (Model.IsVerified) { <small>تغییر نام، تخصص، حرفه یا شماره نظام نیاز به تأیید دوباره دارد.</small> }
     <label><input asp-for="IsPublished" /> نمایش عمومی کارت</label>

@@ -26,6 +26,15 @@ public static class DependencyInjection
         var database = provider.GetRequiredService<ApplicationDbContext>();
         await database.Database.EnsureCreatedAsync();
         await database.UpgradeOrderTracking();
+        await database.Database.ExecuteSqlRawAsync("""
+            CREATE TABLE IF NOT EXISTS ProfileMedia (
+                ProfileId INTEGER NOT NULL REFERENCES Profiles(Id) ON DELETE CASCADE,
+                Kind INTEGER NOT NULL,
+                Position INTEGER NOT NULL,
+                FileName TEXT NOT NULL,
+                PRIMARY KEY (ProfileId, Kind, Position)
+            );
+            """);
         if (!await database.Roles.AnyAsync())
             database.Roles.AddRange(
                 new Role { Name = RoleNames.Member, Title = "عضو" },

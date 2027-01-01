@@ -10,6 +10,11 @@
 
 @section Styles {
     <link rel="stylesheet" href="/css/public-profile.css" asp-append-version="true" />
+    @if (Model.Media.Count > 0)
+    {
+        <link rel="stylesheet" href="/css/media.css" asp-append-version="true" />
+        <script defer src="/js/media.js" asp-append-version="true"></script>
+    }
 }
 <article class="profile">
     <div class="portrait">
@@ -37,6 +42,10 @@
                 <a class="button" href="@(path + "/contact.vcf")" download>ذخیره مخاطب</a>
                 <button type="button" class="outline" data-copy="@(Site.Origin + path)">کپی لینک کارت</button>
             </div>
+        }
+        @if (Model.Media.Count > 0)
+        {
+            <partial name="_ProfileMedia" model="Model" />
         }
         @if (Model.ContactLinks.Count > 0 || Model.Website != null)
         {

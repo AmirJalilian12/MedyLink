@@ -150,6 +150,8 @@ public sealed class ProfileService(IProfileRepository profiles, ITagRepository t
         Id = profile.Id, UserId = profile.UserId, DisplayName = profile.DisplayName, Slug = profile.Slug,
         Profession = profile.Profession, Specialty = profile.Specialty, MedicalCouncilNumber = profile.MedicalCouncilNumber,
         Bio = profile.Bio, Website = profile.Website, Avatar = profile.Avatar, IsVerified = profile.IsVerified, IsVisible = visible,
+        Media = profile.Media.OrderBy(item => item.Position)
+            .Select(item => new ProfileMediaViewModel(item.Kind, item.FileName)).ToList(),
         ContactLinks = profile.ContactLinks.OrderBy(link => link.DisplayOrder).ThenBy(link => link.Id)
             .Select(link => new ContactLinkViewModel
             {
