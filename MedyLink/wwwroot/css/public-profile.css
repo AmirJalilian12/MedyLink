@@ -71,9 +71,11 @@
     position: relative;
     display: grid;
     min-width: 0;
-    aspect-ratio: 1.2;
+    aspect-ratio: .96;
     overflow: hidden;
-    border-radius: 24px 24px 14px 14px;
+    border-radius: 48% 48% 18px 18px;
+    box-shadow: 10px 10px 0 #dcefeb;
+    margin: 0 10px 16px 0;
     background: #e4eee6;
 }
 
@@ -503,8 +505,11 @@
     }
 
 .professional-profile__contact-label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
     min-width: 0;
-    font-size: 0.86rem;
+    font-size: 1rem;
     font-weight: 750;
     line-height: 1.7;
     overflow-wrap: anywhere;
@@ -515,7 +520,7 @@
     grid-row: 2;
     min-width: 0;
     color: var(--pp-muted);
-    font-size: 0.8rem;
+    font-size: .92rem;
     line-height: 1.7;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -620,9 +625,10 @@
     min-width: 0;
     margin: 0;
     color: var(--pp-ink-soft);
-    font-size: 0.84rem;
+    font-size: .96rem;
     line-height: 1.9;
-    white-space: pre-line;
+    white-space: pre-wrap;
+    unicode-bidi: plaintext;
     overflow-wrap: anywhere;
 }
 
@@ -711,7 +717,7 @@
     }
 
     .professional-profile__portrait {
-        aspect-ratio: 0.83;
+        aspect-ratio: .845;
     }
 
     .professional-profile__portrait-frame {
@@ -739,9 +745,6 @@
         padding: 14px;
     }
 
-    .professional-profile__portrait {
-        border-radius: 26px 26px 16px 16px;
-    }
 
     .professional-profile__workplace {
         padding: 22px;
@@ -765,9 +768,6 @@
         border-radius: 24px;
     }
 
-    .professional-profile__portrait {
-        border-radius: 18px 18px 12px 12px;
-    }
 
     .professional-profile .professional-profile__name {
         font-size: clamp(1.75rem, 9vw, 2.15rem);

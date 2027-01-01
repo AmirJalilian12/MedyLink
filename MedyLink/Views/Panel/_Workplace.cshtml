@@ -6,10 +6,10 @@
         <div class="pair">
             <label>نام مرکز<input asp-for="Name" id="name-@Model.Id" required /></label>
             <label>شماره تلفن<input asp-for="Phone" id="phone-@Model.Id" dir="ltr" /></label>
-            <label>ساعت حضور<input asp-for="WorkingHours" id="hours-@Model.Id" /></label>
             <label>پیوند نقشه<input asp-for="MapUrl" id="map-@Model.Id" type="url" dir="ltr" /></label>
         </div>
-        <label>نشانی<input asp-for="Address" id="address-@Model.Id" /></label>
+        <label>نشانی محل کار<textarea asp-for="Address" id="address-@Model.Id" rows="3" maxlength="500" dir="auto" placeholder="شهر، خیابان، پلاک و طبقه"></textarea></label>
+        <label>روزها و ساعت حضور<textarea asp-for="WorkingHours" id="hours-@Model.Id" rows="3" maxlength="300" dir="auto" placeholder="هر روز یا نوبت را در یک خط بنویسید"></textarea></label>
         <button>ذخیره محل کار</button>
     </form>
     @if (Model.Id != 0)

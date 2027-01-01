@@ -38,14 +38,14 @@
 
                     <div class="professional-profile__portrait-label"
                          aria-hidden="true">
-                        <span>هویت حرفه‌ای</span>
+                        <span>@Model.Profession.Title()</span>
                         <span class="professional-profile__label-line"></span>
                     </div>
                 </div>
 
                 <div class="professional-profile__portrait-footer">
                     <div>
-                        <span class="professional-profile__footer-caption">پروفایل حرفه‌ای</span>
+                        <span class="professional-profile__footer-caption">@specialty</span>
                         <span class="professional-profile__footer-name">@Model.DisplayName</span>
                     </div>
 
@@ -223,6 +223,7 @@
                            href="@ProfileService.Link(link.Type, link.Value)"
                            rel="noopener noreferrer">
                             <span class="professional-profile__contact-label">
+                                <partial name="_ContactIcon" model="link.Type" />
                                 @(link.Title ?? link.Type.Title())
                             </span>
 
@@ -241,6 +242,7 @@
                            href="@Model.Website"
                            rel="noopener noreferrer">
                             <span class="professional-profile__contact-label">
+                                <partial name="_ContactIcon" model="ContactType.Link" />
                                 وب‌سایت شخصی
                             </span>
 
@@ -289,15 +291,20 @@
                             </div>
 
                             <div class="professional-profile__workplace-details">
-                                <div class="professional-profile__workplace-detail">
-                                    <span>نشانی</span>
-                                    <p dir="auto">@place.Address</p>
-                                </div>
-
-                                <div class="professional-profile__workplace-detail">
-                                    <span>ساعات فعالیت</span>
-                                    <p dir="auto">@place.WorkingHours</p>
-                                </div>
+                                @if (!string.IsNullOrWhiteSpace(place.Address))
+                                {
+                                    <div class="professional-profile__workplace-detail">
+                                        <span>نشانی</span>
+                                        <p dir="auto">@place.Address</p>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(place.WorkingHours))
+                                {
+                                    <div class="professional-profile__workplace-detail">
+                                        <span>روزها و ساعت حضور</span>
+                                        <p dir="auto">@place.WorkingHours</p>
+                                    </div>
+                                }
                             </div>
 
                             <div class="professional-profile__workplace-actions">

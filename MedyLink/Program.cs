@@ -18,9 +18,11 @@ var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 var development = builder.Environment.IsDevelopment();
 var origin = config["PublicUrl"]?.TrimEnd('/') ?? (development ? "http://localhost:5220" : "");
+var httpTest = builder.Environment.IsStaging() && config.GetValue<bool>("AllowHttpTest") &&
+    string.IsNullOrWhiteSpace(config["Payment:MerchantId"]) && origin.StartsWith("http://", StringComparison.OrdinalIgnoreCase);
 if (!Uri.TryCreate(origin, UriKind.Absolute, out var address) || address.AbsolutePath != "/" ||
     address.Query != "" || address.Fragment != "" || address.UserInfo != "" ||
-    (address.Scheme != "https" && (!development || address.Scheme != "http")))
+    (address.Scheme != "https" && (!(development || httpTest) || address.Scheme != "http")))
     throw new InvalidOperationException("Set PublicUrl to the HTTPS origin of this site.");
 var data = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
 Directory.CreateDirectory(data);
@@ -38,7 +40,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 {
     options.LoginPath = "/login";
     options.Cookie.Name = "MedyLink.Auth";
-    options.Cookie.SecurePolicy = development ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+    options.Cookie.SecurePolicy = development || httpTest ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
     options.ExpireTimeSpan = TimeSpan.FromDays(14);
     options.Events.OnRedirectToAccessDenied = context =>
     {
@@ -86,6 +88,9 @@ await using (var scope = app.Services.CreateAsyncScope())
 if (!development)
 {
     app.UseExceptionHandler("/error");
+}
+if (!development && !httpTest)
+{
     app.UseHsts();
     app.UseHttpsRedirection();
 }
