@@ -32,7 +32,7 @@ jobs:
             "AllowedHosts": "medcode.ir;www.medcode.ir;localhost"
           }
           EOF
-          cat > "$RUNNER_TEMP/medylink-publish/web.config" <<'EOF'
+          cat > "$RUNNER_TEMP/medylink-publish/web.config" <<EOF
           <?xml version="1.0" encoding="utf-8"?>
           <configuration>
             <location path="." inheritInChildApplications="false">
@@ -43,6 +43,7 @@ jobs:
                 <aspNetCore processPath="dotnet" arguments=".\MedyLink.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="inprocess">
                   <environmentVariables>
                     <environmentVariable name="ASPNETCORE_ENVIRONMENT" value="Staging" />
+                    <environmentVariable name="MEDCODE_RELEASE" value="${GITHUB_SHA}" />
                   </environmentVariables>
                 </aspNetCore>
               </system.webServer>
