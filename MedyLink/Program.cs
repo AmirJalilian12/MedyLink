@@ -78,6 +78,8 @@ await using (var scope = app.Services.CreateAsyncScope())
 {
     var services = scope.ServiceProvider;
     await services.InitializeDatabase();
+    if (app.Environment.IsStaging())
+        await StagingAdminSetup.Apply(data, services.GetRequiredService<IUserRepository>(), app.Logger);
     if (config["Admin:Phone"] is { Length: > 0 } phone &&
         !await services.GetRequiredService<IUserRepository>().IsAnyUserInRole(RoleNames.Admin, default))
     {

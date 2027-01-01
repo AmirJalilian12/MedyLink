@@ -33,7 +33,8 @@ public sealed class AccountController(IUserService users) : SiteBaseController
 
     [HttpGet("/login")]
     public IActionResult Login(string? returnUrl) => User.Identity?.IsAuthenticated == true
-        ? Redirect("/panel") : View(new LoginUserViewModel { ReturnUrl = returnUrl });
+        ? Redirect(User.IsInRole(RoleNames.Admin) || User.IsInRole(RoleNames.Operator) ? "/admin" : "/panel")
+        : View(new LoginUserViewModel { ReturnUrl = returnUrl });
 
     [HttpPost("/login"), EnableRateLimiting("accounts")]
     public async Task<IActionResult> Login(LoginUserViewModel model)
