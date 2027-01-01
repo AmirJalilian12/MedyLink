@@ -14,7 +14,13 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-var builder = WebApplication.CreateBuilder(args);
+var release = Environment.GetEnvironmentVariable("MEDCODE_RELEASE");
+var binaries = new DirectoryInfo(AppContext.BaseDirectory);
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = release != null && binaries.Name == $"release-{release}" ? binaries.Parent!.FullName : null
+});
 var config = builder.Configuration;
 var development = builder.Environment.IsDevelopment();
 var origin = config["PublicUrl"]?.TrimEnd('/') ?? (development ? "http://localhost:5220" : "");

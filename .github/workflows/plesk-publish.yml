@@ -25,6 +25,12 @@ jobs:
       - name: Add HTTP test hosting configuration
         shell: bash
         run: |
+          cd "$RUNNER_TEMP/medylink-publish"
+          release="release-${GITHUB_SHA}"
+          mkdir "$release"
+          mv ./*.dll ./*.pdb ./MedyLink.*.json "$release/"
+          test -f "$release/MedyLink.dll"
+          test -f "$release/e_sqlite3.dll"
           cat > "$RUNNER_TEMP/medylink-publish/appsettings.Staging.json" <<'EOF'
           {
             "PublicUrl": "http://medcode.ir",
@@ -40,7 +46,7 @@ jobs:
                 <handlers>
                   <add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModuleV2" resourceType="Unspecified" />
                 </handlers>
-                <aspNetCore processPath="dotnet" arguments=".\MedyLink.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="inprocess">
+                <aspNetCore processPath="dotnet" arguments=".\release-${GITHUB_SHA}\MedyLink.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="inprocess">
                   <environmentVariables>
                     <environmentVariable name="ASPNETCORE_ENVIRONMENT" value="Staging" />
                     <environmentVariable name="MEDCODE_RELEASE" value="${GITHUB_SHA}" />
